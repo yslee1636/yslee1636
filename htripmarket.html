@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국 여행지 마켓 · 1박 2일 여행계획 만들기</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ============ 기본 & 디자인 토큰 ============ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#FFF6EF; --bg2:#FFEFE4; --card:#FFFFFF; --ink:#3D322E; --sub:#8E7C74;
+  --line:#F2E2D6; --line2:#E8D5C6;
+  --mint:#63CBB4; --mint-l:#DFF6F0; --peach:#FF8F6B; --peach-l:#FFE6DC;
+  --sky:#69B4F5; --sky-l:#E1F0FF; --lav:#B49BF0; --lav-l:#EFE8FF;
+  --sun:#FFC93C; --sun-l:#FFF3D4; --pink:#FF7BA9; --pink-l:#FFE4EE;
+  --ok:#3FAE86; --warn:#E5793F; --shadow:0 6px 0 rgba(61,50,46,.07), 0 12px 28px rgba(61,50,46,.10);
+  --shadow-s:0 3px 0 rgba(61,50,46,.06), 0 6px 16px rgba(61,50,46,.08);
+  --r:22px; --r-s:14px;
+}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(760px 420px at 8% -6%, #FFE1D2 0%, transparent 62%),
+    radial-gradient(700px 420px at 96% 4%, #DFF3FF 0%, transparent 60%),
+    radial-gradient(620px 460px at 50% 108%, #E7F8F2 0%, transparent 62%);
+}
+button{font:inherit; color:inherit; cursor:pointer; border:none; background:none}
+input,select,textarea{font:inherit; color:inherit}
+input,select,textarea{
+  background:#fff; border:2px solid var(--line2); border-radius:var(--r-s);
+  padding:9px 12px; outline:none; transition:border-color .15s, box-shadow .15s; width:100%;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--mint); box-shadow:0 0 0 4px var(--mint-l)}
+textarea{resize:vertical; min-height:80px; line-height:1.7}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:#E4D2C4;border-radius:99px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#D2BCA9;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ============ 공용 부품 ============ */
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:11px 20px;border-radius:99px;font-weight:700;font-size:14.5px;
+  background:#fff;border:2px solid var(--line2);color:var(--ink);
+  transition:transform .12s, box-shadow .12s, background .15s, border-color .15s;
+  box-shadow:0 3px 0 rgba(61,50,46,.06); white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(61,50,46,.08)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(61,50,46,.06)}
+.btn.primary{background:linear-gradient(180deg,#FFA98A,#FF8663);color:#fff;border-color:#FF8663;box-shadow:0 4px 0 #E86E4E}
+.btn.primary:hover{box-shadow:0 6px 0 #E86E4E}
+.btn.primary:active{box-shadow:0 1px 0 #E86E4E}
+.btn.mint{background:linear-gradient(180deg,#7CDCC6,#4FC2A9);color:#fff;border-color:#4FC2A9;box-shadow:0 4px 0 #3BA894}
+.btn.mint:hover{box-shadow:0 6px 0 #3BA894}
+.btn.sky{background:linear-gradient(180deg,#86C4F8,#5AA9EE);color:#fff;border-color:#5AA9EE;box-shadow:0 4px 0 #4790D0}
+.btn.ghost{background:#fff}
+.btn.sm{padding:7px 14px;font-size:13px}
+.btn.xs{padding:5px 11px;font-size:12.5px;border-width:1.5px}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none!important;box-shadow:0 3px 0 rgba(61,50,46,.06)!important}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:99px;
+  font-size:12.5px;font-weight:700;background:var(--mint-l);color:#2E8C77;white-space:nowrap;
+}
+.chip.peach{background:var(--peach-l);color:#C55A34}
+.chip.sky{background:var(--sky-l);color:#2F79B8}
+.chip.lav{background:var(--lav-l);color:#6E4FBE}
+.chip.sun{background:var(--sun-l);color:#B07C00}
+.chip.pink{background:var(--pink-l);color:#C4437A}
+.card{background:var(--card);border-radius:var(--r);border:2px solid var(--line);box-shadow:var(--shadow-s)}
+.muted{color:var(--sub)}
+.tiny{font-size:12.5px}
+.center{text-align:center}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+label.fld{display:block;margin-bottom:12px}
+label.fld > span.lab{display:block;font-weight:800;font-size:13px;margin-bottom:5px;color:#6B5A53}
+.hint{font-size:12.5px;color:var(--sub);margin-top:4px}
+.sect-title{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:900;margin:0 0 4px}
+.sect-sub{color:var(--sub);font-size:13.5px;margin:0 0 18px}
+
+/* ============ 헤더 & 스텝 ============ */
+header.top{
+  position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);
+  background:rgba(255,246,239,.86);border-bottom:2px solid var(--line);
+}
+.topbar{display:flex;align-items:center;gap:14px;padding:11px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;letter-spacing:-.4px}
+.logo .bag{
+  width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(160deg,#FFD9C6,#FFB699);box-shadow:0 3px 0 #F0A184;
+}
+.steps{display:flex;align-items:center;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.step{
+  display:flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;
+  font-size:13px;font-weight:800;color:var(--sub);background:#fff;border:2px solid var(--line);
+  transition:all .18s; cursor:pointer;
+}
+.step .n{width:19px;height:19px;border-radius:99px;display:grid;place-items:center;background:var(--line);color:#fff;font-size:11.5px}
+.step.done{color:#2E8C77;border-color:#B7E8DC;background:var(--mint-l)}
+.step.done .n{background:var(--mint)}
+.step.active{color:#C55A34;border-color:#FFC3AC;background:var(--peach-l);box-shadow:0 3px 0 #FFD5C6}
+.step.active .n{background:var(--peach)}
+.step.locked{opacity:.5;cursor:not-allowed}
+.sep{width:12px;height:2px;background:var(--line2);border-radius:9px}
+.savebox{display:flex;align-items:center;gap:8px}
+.savedot{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.savedot b{color:var(--ok)}
+
+/* ============ 화면 전환 ============ */
+.screen{display:none;animation:fade .3s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ 1단계: 마켓 ============ */
+.market{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start;padding:18px 0 40px}
+@media(max-width:1080px){.market{grid-template-columns:1fr}}
+.hero{
+  border-radius:var(--r);padding:18px 22px;margin-bottom:14px;border:2px solid var(--line);
+  background:linear-gradient(110deg,#FFE7D8,#FFF3E6 45%,#E4F6F1);box-shadow:var(--shadow-s);
+}
+.hero h1{margin:0 0 5px;font-size:23px;font-weight:900;letter-spacing:-.6px}
+.hero p{margin:0;color:#7A6A62;font-size:13.5px}
+.toolbar{
+  display:flex;gap:9px;flex-wrap:wrap;align-items:center;background:#fff;border:2px solid var(--line);
+  border-radius:var(--r-s);padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow-s);
+  position:sticky; top:64px; z-index:30;
+}
+.toolbar input[type=search]{max-width:220px}
+.toolbar select{width:auto;min-width:112px;padding:8px 10px}
+.tabs{display:flex;gap:5px;background:var(--bg2);padding:4px;border-radius:99px}
+.tab{padding:6px 14px;border-radius:99px;font-size:13px;font-weight:800;color:var(--sub)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(61,50,46,.1)}
+.count{font-size:12.5px;color:var(--sub);font-weight:700;margin-left:auto}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:15px}
+.pcard{
+  background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden;position:relative;
+  box-shadow:var(--shadow-s);transition:transform .16s, box-shadow .16s, border-color .16s;cursor:pointer;
+  display:flex;flex-direction:column;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 10px 0 rgba(61,50,46,.05),0 18px 34px rgba(61,50,46,.13);border-color:var(--line2)}
+.pcard.sel{border-color:var(--peach);box-shadow:0 0 0 4px var(--peach-l),0 12px 26px rgba(255,143,107,.25)}
+.pthumb{
+  height:104px;display:grid;place-items:center;font-size:46px;position:relative;
+  border-bottom:2px solid var(--line);
+}
+.pthumb .sido{
+  position:absolute;left:10px;top:9px;font-size:11.5px;font-weight:800;color:#fff;
+  background:rgba(61,50,46,.42);padding:3px 9px;border-radius:99px;backdrop-filter:blur(3px);
+}
+.heart{
+  position:absolute;right:9px;top:8px;width:33px;height:33px;border-radius:99px;background:rgba(255,255,255,.92);
+  display:grid;place-items:center;font-size:16px;box-shadow:0 2px 8px rgba(61,50,46,.16);
+  transition:transform .15s; z-index:2;
+}
+.heart:hover{transform:scale(1.14)}
+.heart.on{background:#FFE4EE}
+.pbody{padding:12px 13px 13px;display:flex;flex-direction:column;gap:7px;flex:1}
+.pname{font-weight:900;font-size:15.5px;letter-spacing:-.35px;line-height:1.32}
+.pregion{font-size:12.5px;color:var(--sub);font-weight:700;margin-top:-3px}
+.ptags{display:flex;flex-wrap:wrap;gap:4px}
+.ptag{font-size:11.5px;font-weight:700;color:#5E8FBF;background:var(--sky-l);padding:2.5px 8px;border-radius:99px}
+.pmeta{margin-top:auto;padding-top:9px;border-top:1.5px dashed var(--line2);display:flex;flex-direction:column;gap:4px}
+.pmeta .r{display:flex;align-items:center;justify-content:space-between;font-size:12.5px}
+.pmeta .k{color:var(--sub);font-weight:700}
+.stars{letter-spacing:1px;font-size:12.5px}
+.pblurb{font-size:12.5px;color:#7A6A62;line-height:1.55}
+
+.mapcol{position:sticky;top:64px}
+.mapbox{background:#fff;border:2px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s)}
+.mapbox .mhead{padding:11px 14px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#EAF7FF,#F3FBF8)}
+.mapbox .mhead b{font-size:14.5px;font-weight:900}
+.mapwrap{position:relative;background:#EAF4FB}
+.mapwrap svg{display:block;width:100%;touch-action:none;cursor:grab}
+.mapwrap svg:active{cursor:grabbing}
+.mapinfo{padding:11px 14px;border-top:2px solid var(--line);font-size:13px;min-height:44px}
+.mapstat{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.9);font-size:13.5px;font-weight:700;color:var(--sub);text-align:center;padding:20px;z-index:5}
+.zoomctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:5px;z-index:4}
+.zbtn{
+  width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.95);display:grid;place-items:center;
+  font-size:17px;font-weight:900;box-shadow:0 2px 8px rgba(61,50,46,.2);border:1.5px solid var(--line2);color:#5A4A44;
+}
+.zbtn:hover{background:#fff}
+.zbtn.wide{width:auto;padding:0 11px;font-size:12px;font-weight:800;height:30px}
+.maplegend{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);border-radius:11px;padding:7px 10px;font-size:11.5px;font-weight:700;color:#6B5A53;box-shadow:0 2px 8px rgba(61,50,46,.14);z-index:4;line-height:1.7}
+.maplegend i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
+/* 장바구니 */
+.cartbox{margin-top:14px}
+.cartitem{display:flex;gap:11px;align-items:center;padding:12px 13px}
+.cartitem .em{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:var(--bg2);flex:none}
+.cartempty{padding:22px 14px;text-align:center;color:var(--sub);font-size:13px}
+.likebar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 13px;border-top:2px dashed var(--line);}
+.likepill{display:inline-flex;align-items:center;gap:5px;background:var(--pink-l);color:#C4437A;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+
+/* ============ 상세 모달 ============ */
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal .veil{position:absolute;inset:0;background:rgba(61,50,46,.45);backdrop-filter:blur(3px)}
+.modal .box{
+  position:relative;background:#fff;border-radius:26px;max-width:520px;width:100%;max-height:88vh;overflow:auto;
+  border:3px solid var(--line);box-shadow:0 24px 60px rgba(61,50,46,.3);animation:pop .25s cubic-bezier(.3,1.4,.5,1);
+}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px)}to{opacity:1;transform:none}}
+.modal .box .x{position:absolute;right:14px;top:13px;width:32px;height:32px;border-radius:99px;background:var(--bg2);display:grid;place-items:center;font-size:16px;z-index:3}
+.receipt{padding:24px 26px 22px;font-family:inherit}
+.receipt .rtop{text-align:center;border-bottom:2.5px dashed var(--line2);padding-bottom:14px;margin-bottom:14px}
+.receipt .rtop .big{font-size:44px}
+.receipt .rrow{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:13.5px;border-bottom:1px dotted var(--line2)}
+.receipt .rrow .k{color:var(--sub);font-weight:800;flex:none}
+.receipt .rrow .v{text-align:right;font-weight:700}
+
+/* ============ 2단계: 예약서 ============ */
+.pagepad{padding:22px 0 46px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+@media(max-width:900px){.two,.three{grid-template-columns:1fr}}
+.panel{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow-s);margin-bottom:16px}
+.panel > h3{margin:0 0 3px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
+.panel > .psub{margin:0 0 16px;font-size:13px;color:var(--sub)}
+.pickedbar{
+  display:flex;align-items:center;gap:13px;background:linear-gradient(100deg,#FFEDE2,#E8F8F3);
+  border:2px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow-s);
+}
+.pickedbar .em{font-size:38px}
+.timepreset{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+
+/* ============ 3단계 ============ */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1180px){.plan{grid-template-columns:1fr}}
+.dayhead{
+  display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 15px;border-radius:15px;
+  background:linear-gradient(90deg,#FFE9DC,#FFF6EE);border:2px solid var(--line);font-weight:900;font-size:15px;
+}
+.dayhead.d2{background:linear-gradient(90deg,#E2F1FF,#F1F9FF)}
+.dayhead .badge{background:#fff;border-radius:99px;padding:2px 11px;font-size:12px;font-weight:800;color:var(--sub);border:1.5px solid var(--line2)}
+
+.tt{display:grid;grid-template-columns:56px 1fr;position:relative;border:2px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;margin-bottom:16px}
+.tt .hours{border-right:2px solid var(--line);background:linear-gradient(180deg,#FFFBF7,#FFF6EF)}
+.tt .hr{height:56px;font-size:11.5px;font-weight:800;color:var(--sub);text-align:center;padding-top:3px;border-bottom:1px dashed var(--line)}
+.tt .lane{position:relative}
+.tt .slot{height:28px;border-bottom:1px dashed #F6EAE0;cursor:pointer;transition:background .12s}
+.tt .slot:hover{background:var(--mint-l)}
+.tt .slot.hh{border-bottom:1px dashed var(--line2)}
+.evt{
+  position:absolute;left:7px;right:7px;border-radius:11px;padding:5px 9px;overflow:hidden;cursor:pointer;
+  border:2px solid;font-size:12px;line-height:1.35;box-shadow:0 2px 6px rgba(61,50,46,.12);transition:transform .12s;
+}
+.evt:hover{transform:scale(1.015);z-index:3}
+.evt b{display:block;font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evt .t{font-size:10.5px;opacity:.8;font-weight:700}
+.evt.sel{outline:3px solid var(--peach);outline-offset:1px;z-index:4}
+.evt .num{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:99px;background:rgba(255,255,255,.75);font-size:10px;font-weight:900;margin-right:4px;vertical-align:-3px}
+.sleepband{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#EFE8FF,#EFE8FF 7px,#E7DEFF 7px,#E7DEFF 14px);opacity:.75;pointer-events:none}
+.sleepband span{position:absolute;left:10px;top:4px;font-size:11px;font-weight:800;color:#6E4FBE}
+
+.itemlist{display:flex;flex-direction:column;gap:11px}
+.ecard{border:2px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;transition:border-color .15s, box-shadow .15s}
+.ecard.sel{border-color:var(--peach);box-shadow:0 0 0 4px var(--peach-l)}
+.ecard .ehead{display:flex;align-items:center;gap:9px;padding:10px 13px;cursor:pointer;background:linear-gradient(90deg,#FFFDFB,#FFF8F3)}
+.ecard .ehead .no{width:25px;height:25px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;flex:none}
+.ecard .ehead .tt2{font-size:12px;font-weight:800;color:var(--sub);flex:none}
+.ecard .ehead .nm{font-weight:800;font-size:14px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecard .ebody{padding:4px 14px 15px;border-top:1.5px dashed var(--line);display:none}
+.ecard.open .ebody{display:block}
+.geobox{display:flex;gap:7px;align-items:flex-start}
+.geores{border:2px solid var(--line2);border-radius:12px;margin-top:7px;max-height:170px;overflow:auto;background:#FFFDFB}
+.geores button{display:block;width:100%;text-align:left;padding:8px 11px;border-bottom:1px solid var(--line);font-size:12.5px}
+.geores button:hover{background:var(--mint-l)}
+.geores button:last-child{border-bottom:none}
+.geores .rn{font-weight:800}
+.geores .ra{font-size:11.5px;color:var(--sub);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinned{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#2E8C77;background:var(--mint-l);padding:4px 10px;border-radius:99px;margin-top:6px}
+.nopin{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#B07C00;background:var(--sun-l);padding:4px 10px;border-radius:99px;margin-top:6px}
+.kindsel{display:flex;gap:5px;flex-wrap:wrap}
+.kindbtn{padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:800;border:2px solid var(--line2);background:#fff;color:var(--sub)}
+.kindbtn.on{color:#fff}
+
+.routebox{margin-top:12px}
+.routelist{display:flex;flex-direction:column;gap:0;font-size:12.5px}
+.rleg{display:flex;align-items:center;gap:9px;padding:5px 2px}
+.rleg .dot{width:22px;height:22px;border-radius:99px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:900;flex:none}
+.rleg .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.rgap{display:flex;align-items:center;gap:8px;padding-left:10px;color:var(--sub);font-size:11.5px;font-weight:700}
+.rgap .line{width:2px;height:16px;background:var(--line2);margin-left:9px;border-radius:9px}
+
+/* ============ 4단계 탐구 ============ */
+.qcard{border:2px solid var(--line);border-radius:18px;padding:17px 19px;margin-bottom:14px;background:#fff;box-shadow:var(--shadow-s)}
+.qcard .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.qcard .qn{width:29px;height:29px;border-radius:99px;display:grid;place-items:center;font-size:14px;flex:none;font-weight:900}
+.qcard .qt{font-weight:800;font-size:15px;line-height:1.5}
+.qcard .qhelp{font-size:12.5px;color:var(--sub);background:var(--bg2);border-radius:11px;padding:8px 12px;margin-bottom:10px;line-height:1.6}
+.wcount{font-size:11.5px;color:var(--sub);text-align:right;margin-top:3px;font-weight:700}
+
+/* ============ 5단계 리포트 ============ */
+.reportwrap{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:0;overflow:hidden;box-shadow:var(--shadow-s)}
+#report{padding:30px 34px 34px;background:#fff}
+#report .rhead{text-align:center;border-bottom:3px double var(--line2);padding-bottom:16px;margin-bottom:18px}
+#report .rhead h2{margin:0 0 4px;font-size:25px;font-weight:900;letter-spacing:-.7px}
+#report .rhead .sub{color:var(--sub);font-size:13px}
+#report h3.rs{font-size:16px;font-weight:900;margin:22px 0 9px;padding-left:11px;border-left:5px solid var(--peach);line-height:1.3}
+#report table{width:100%;border-collapse:collapse;font-size:12.5px}
+#report table th,#report table td{border:1px solid var(--line2);padding:7px 9px;text-align:left;vertical-align:top}
+#report table th{background:var(--bg2);font-weight:800;white-space:nowrap;font-size:12px}
+#report .qa{border:1.5px solid var(--line2);border-radius:12px;padding:11px 14px;margin-bottom:10px;background:#FFFCF9}
+#report .qa .q{font-weight:800;font-size:13px;margin-bottom:5px}
+#report .qa .a{font-size:12.5px;white-space:pre-wrap;line-height:1.7;color:#4A3D38}
+#report .rmap{border:1.5px solid var(--line2);border-radius:14px;overflow:hidden;background:#F4FAFE}
+#report .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;margin-top:6px}
+.gradebox{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px}
+
+/* 진행도 */
+.progbar{height:9px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1.5px solid var(--line)}
+.progbar i{display:block;height:100%;background:linear-gradient(90deg,#7CDCC6,#FFC93C,#FF8F6B);transition:width .4s}
+.checklist{display:flex;flex-direction:column;gap:5px;font-size:13px;margin-top:11px}
+.checklist div{display:flex;gap:8px;align-items:center}
+.checklist .ic{width:19px;text-align:center}
+.checklist .no{color:var(--sub)}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);z-index:400;transition:transform .32s cubic-bezier(.2,1.3,.4,1)}
+#toast.on{transform:translateX(-50%) translateY(0)}
+#toast .t{background:#3D322E;color:#fff;padding:11px 20px;border-radius:99px;font-size:13.5px;font-weight:700;box-shadow:0 10px 30px rgba(61,50,46,.35)}
+
+.floatnav{position:sticky;bottom:0;z-index:40;background:linear-gradient(180deg,rgba(255,246,239,0),rgba(255,246,239,.96) 34%);padding:16px 0 14px;margin-top:6px}
+.floatnav .inner{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* 인쇄 */
+@media print{
+  @page{size:A4;margin:11mm}
+  body{background:#fff!important;font-size:11px}
+  body::before{display:none}
+  header.top,.floatnav,.noprint,#toast,.modal{display:none!important}
+  .screen{display:none!important}
+  .screen#s5{display:block!important}
+  .reportwrap{border:none!important;box-shadow:none!important;border-radius:0!important}
+  #report{padding:0!important}
+  .wrap{padding:0!important;max-width:none!important}
+  #report h3.rs{page-break-after:avoid}
+  #report table,#report .qa,#report .rmap{page-break-inside:avoid}
+  .gradebox,.printhide{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topbar">
+    <div class="logo"><span class="bag">🛍️</span><span>한국 여행지 마켓</span></div>
+    <nav class="steps" id="steps"></nav>
+    <div class="savebox">
+      <span class="savedot" id="saveDot">임시저장 대기 중</span>
+      <button class="btn xs ghost" id="btnSaveNow">💾 저장</button>
+      <button class="btn xs ghost" id="btnMore">⋯</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 1단계 : 마켓 ================= -->
+<section class="screen on" id="s1">
+  <div class="wrap market">
+    <div>
+      <div class="hero">
+        <h1>🛒 어느 지역을 장바구니에 담아볼까요?</h1>
+        <p>전국 60개 시·군·구가 <b>여행 상품</b>으로 진열되어 있어요. 마음에 드는 곳엔 하트를 눌러 찜해두고, 딱 한 곳을 골라 결제하면 1박 2일 여행계획 만들기가 시작됩니다.</p>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="🔍 지역·해시태그 검색 (예: 갯벌, 화산, 서원)">
+        <select id="fSido"><option value="">🗺️ 전체 시·도</option></select>
+        <select id="fSeason">
+          <option value="">📅 전체 계절</option>
+          <option value="봄">🌸 봄</option><option value="여름">🏖️ 여름</option>
+          <option value="가을">🍁 가을</option><option value="겨울">❄️ 겨울</option>
+        </select>
+        <select id="fDiff">
+          <option value="">🚌 전체 난이도</option>
+          <option value="1">★☆☆☆☆ 아주 쉬움</option><option value="2">★★☆☆☆ 쉬움</option>
+          <option value="3">★★★☆☆ 보통</option><option value="4">★★★★☆ 어려움</option>
+          <option value="5">★★★★★ 아주 어려움</option>
+        </select>
+        <select id="fSort">
+          <option value="sido">정렬: 지역순</option>
+          <option value="easy">정렬: 가기 쉬운 순</option>
+          <option value="hard">정렬: 가기 어려운 순</option>
+          <option value="name">정렬: 이름순</option>
+        </select>
+        <div class="tabs">
+          <button class="tab on" data-tab="all">전체</button>
+          <button class="tab" data-tab="like">💖 찜 <span id="likeN">0</span></button>
+        </div>
+        <span class="count" id="cnt"></span>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div id="empty" style="display:none" class="card center" ><div style="padding:44px 20px;color:#8E7C74">😅 조건에 맞는 지역이 없어요. 필터를 바꿔보세요!</div></div>
+    </div>
+
+    <div class="mapcol">
+      <div class="mapbox">
+        <div class="mhead"><span>🗺️</span><b>대한민국 행정구역 지도</b><span class="tiny muted" style="margin-left:auto">시·군·구 경계</span></div>
+        <div class="mapwrap" id="mapWrap1" style="height:392px">
+          <div class="mapstat" id="mapStat1">🗺️ 행정구역 경계 데이터를 불러오는 중…</div>
+          <div class="zoomctl">
+            <button class="zbtn" data-z="in" title="확대">＋</button>
+            <button class="zbtn" data-z="out" title="축소">－</button>
+            <button class="zbtn wide" data-z="reset" title="전체 보기">전체</button>
+          </div>
+          <div class="maplegend"><i style="background:#FFB699"></i>마켓 상품 지역<br><i style="background:#E4EDF2"></i>그 외 시·군·구</div>
+        </div>
+        <div class="mapinfo" id="mapInfo1">카드에 마우스를 올리거나 지도를 클릭하면 위치를 확인할 수 있어요.</div>
+      </div>
+
+      <div class="card cartbox">
+        <div style="padding:11px 14px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:8px">
+          <span>🧺</span><b style="font-size:14.5px">장바구니</b>
+          <span class="tiny muted" style="margin-left:auto">1개만 담을 수 있어요</span>
+        </div>
+        <div id="cartBody"><div class="cartempty">아직 담은 지역이 없어요 🛒<br><span class="tiny">카드를 눌러 담아보세요</span></div></div>
+        <div class="likebar" id="likeBar" style="display:none"></div>
+        <div style="padding:12px 14px;border-top:2px solid var(--line)">
+          <button class="btn primary" id="btnCheckout" style="width:100%" disabled>💳 결제하고 여행계획 시작하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2단계 : 예약서 ================= -->
+<section class="screen" id="s2">
+  <div class="wrap pagepad">
+    <div class="pickedbar" id="picked2"></div>
+
+    <div class="panel">
+      <h3>🗓️ 언제 떠날까요?</h3>
+      <p class="psub">2026년 9월 1일 ~ 2027년 2월 28일 사이에서 <b>1박 2일</b> 일정을 정해요. 출발·귀가 시각까지 정확하게 적어주세요.</p>
+      <div class="two">
+        <div>
+          <label class="fld"><span class="lab">🚀 출발 날짜</span><input type="date" id="depDate" min="2026-09-01" max="2027-02-27"></label>
+          <label class="fld"><span class="lab">🚀 출발 시각</span><input type="time" id="depTime" step="600" value="08:00"></label>
+        </div>
+        <div>
+          <label class="fld"><span class="lab">🏡 귀가 날짜</span><input type="date" id="retDate" min="2026-09-02" max="2027-02-28"></label>
+          <label class="fld"><span class="lab">🏡 귀가 시각</span><input type="time" id="retTime" step="600" value="18:00"></label>
+        </div>
+      </div>
+      <div id="dateMsg" class="hint"></div>
+    </div>
+
+    <div class="panel">
+      <h3>⏰ 여행 중 하루 리듬</h3>
+      <p class="psub">기상·취침 시각에 맞춰 일정표(타임테이블)가 자동으로 만들어져요.</p>
+      <div class="two">
+        <label class="fld"><span class="lab">🌅 기상 시각</span><input type="time" id="wakeTime" step="600" value="07:30">
+          <div class="timepreset" data-for="wakeTime">
+            <button class="btn xs ghost" data-v="06:00">06:00</button><button class="btn xs ghost" data-v="07:00">07:00</button>
+            <button class="btn xs ghost" data-v="08:00">08:00</button><button class="btn xs ghost" data-v="09:00">09:00</button>
+          </div>
+        </label>
+        <label class="fld"><span class="lab">🌙 취침 시각</span><input type="time" id="sleepTime" step="600" value="23:00">
+          <div class="timepreset" data-for="sleepTime">
+            <button class="btn xs ghost" data-v="22:00">22:00</button><button class="btn xs ghost" data-v="23:00">23:00</button>
+            <button class="btn xs ghost" data-v="24:00">24:00</button><button class="btn xs ghost" data-v="01:00">새벽 1시</button>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🚄 가는 길 · 오는 길</h3>
+      <p class="psub">집(또는 학교)에서 여행지까지 <b>어떻게</b> 갈지, <b>몇 시</b>에 타서 <b>몇 시</b>에 도착하는지, <b>얼마</b>가 드는지 조사해서 적어보세요.</p>
+      <div class="two">
+        <div class="card" style="padding:16px 18px;border-color:var(--peach)">
+          <div style="font-weight:900;margin-bottom:11px">🚀 가는 길</div>
+          <label class="fld"><span class="lab">출발지</span><input id="goFrom" placeholder="예: 서울 용산역"></label>
+          <label class="fld"><span class="lab">교통수단</span>
+            <select id="goMode"><option>KTX·SRT</option><option>일반 기차(무궁화·ITX)</option><option>고속버스</option><option>시외버스</option><option>자가용</option><option>비행기</option><option>여객선</option><option>지하철·시내버스</option><option>기타</option></select>
+          </label>
+          <label class="fld"><span class="lab">노선·편명 등</span><input id="goLine" placeholder="예: KTX 041편 / 강남고속터미널→강릉"></label>
+          <div class="two" style="gap:10px">
+            <label class="fld"><span class="lab">출발 시각</span><input type="time" id="goDep" step="300"></label>
+            <label class="fld"><span class="lab">도착 시각</span><input type="time" id="goArr" step="300"></label>
+          </div>
+          <label class="fld"><span class="lab">비용(원, 1인)</span><input type="number" id="goCost" min="0" step="100" placeholder="예: 27600"></label>
+        </div>
+        <div class="card" style="padding:16px 18px;border-color:var(--sky)">
+          <div style="font-weight:900;margin-bottom:11px">🏡 오는 길</div>
+          <label class="fld"><span class="lab">도착지</span><input id="backTo" placeholder="예: 서울 용산역"></label>
+          <label class="fld"><span class="lab">교통수단</span>
+            <select id="backMode"><option>KTX·SRT</option><option>일반 기차(무궁화·ITX)</option><option>고속버스</option><option>시외버스</option><option>자가용</option><option>비행기</option><option>여객선</option><option>지하철·시내버스</option><option>기타</option></select>
+          </label>
+          <label class="fld"><span class="lab">노선·편명 등</span><input id="backLine" placeholder="예: 강릉→동서울 고속버스"></label>
+          <div class="two" style="gap:10px">
+            <label class="fld"><span class="lab">출발 시각</span><input type="time" id="backDep" step="300"></label>
+            <label class="fld"><span class="lab">도착 시각</span><input type="time" id="backArr" step="300"></label>
+          </div>
+          <label class="fld"><span class="lab">비용(원, 1인)</span><input type="number" id="backCost" min="0" step="100" placeholder="예: 27600"></label>
+        </div>
+      </div>
+      <div class="hint">💡 실제 예매 사이트나 지도 앱에서 시간표와 요금을 찾아보면 훨씬 실감 나는 계획이 돼요.</div>
+    </div>
+
+    <div class="panel">
+      <h3>🏨 숙소 (선택)</h3>
+      <div class="two">
+        <label class="fld"><span class="lab">숙소 이름</span><input id="stayName" placeholder="예: 경주 황리단길 게스트하우스"></label>
+        <label class="fld"><span class="lab">1박 비용(원, 1인)</span><input type="number" id="stayCost" min="0" step="100" placeholder="예: 35000"></label>
+      </div>
+    </div>
+
+    <div class="floatnav"><div class="wrap inner">
+      <button class="btn ghost" data-go="1">← 지역 다시 고르기</button>
+      <button class="btn primary" id="toStep3">일정표 만들러 가기 →</button>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= 3단계 : 일정 짜기 ================= -->
+<section class="screen" id="s3">
+  <div class="wrap pagepad">
+    <div class="pickedbar" id="picked3"></div>
+    <div class="plan">
+      <div>
+        <h2 class="sect-title">🗓️ 시간표에 일정을 채워보세요</h2>
+        <p class="sect-sub">빈 칸을 클릭하면 그 시각에 일정이 추가돼요. 일정 카드를 열어 장소·주소·먹거리·입장료까지 적어봅시다.</p>
+        <div id="ttArea"></div>
+        <div class="card" style="padding:13px 15px;margin-bottom:14px">
+          <div class="row"><b style="font-size:13.5px">💰 예상 경비 합계</b><span class="grow"></span><b id="costSum" style="font-size:16px;color:#C55A34">0원</b></div>
+          <div class="tiny muted" id="costBreak" style="margin-top:4px"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="mapbox" style="margin-bottom:14px">
+          <div class="mhead"><span>📍</span><b id="regionMapTitle">여행 지역 지도</b>
+            <label class="tiny" style="margin-left:auto;display:flex;align-items:center;gap:5px;font-weight:700;cursor:pointer">
+              <input type="checkbox" id="tileToggle" checked style="width:auto"> 배경지도
+            </label>
+          </div>
+          <div class="mapwrap" id="mapWrap2" style="height:430px">
+            <div class="mapstat" id="mapStat2">지역 경계를 불러오는 중…</div>
+            <div class="zoomctl">
+              <button class="zbtn" data-z2="in">＋</button>
+              <button class="zbtn" data-z2="out">－</button>
+              <button class="zbtn wide" data-z2="reset">지역전체</button>
+              <button class="zbtn wide" data-z2="fit">일정맞춤</button>
+            </div>
+            <div class="maplegend" id="legend2"><i style="background:#FF8F6B"></i>일정 장소 · 번호는 순서<br><i style="background:#63CBB4"></i>이동 경로</div>
+          </div>
+          <div class="mapinfo" id="mapInfo2">주소를 검색해 핀을 찍으면 여기에 경로가 그려져요.</div>
+        </div>
+
+        <div class="card routebox" style="padding:14px 16px">
+          <div class="row" style="margin-bottom:9px"><b style="font-size:14px">🧭 이동 경로 & 거리</b>
+            <span class="grow"></span><span class="chip mint" id="totalDist">총 0 km</span></div>
+          <div class="routelist" id="routeList"><div class="tiny muted">아직 지도에 표시된 장소가 없어요.</div></div>
+          <div class="hint">💡 직선(최단) 거리 기준이라 실제 도로 거리와는 달라요. 지역 안에서 동선이 얼마나 효율적인지 살펴보는 용도로 사용하세요.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="floatnav"><div class="wrap inner">
+      <button class="btn ghost" data-go="2">← 여행 기본정보</button>
+      <div class="row">
+        <button class="btn ghost sm" id="btnAddEvt">＋ 일정 직접 추가</button>
+        <button class="btn primary" id="toStep4">지리 탐구하러 가기 →</button>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= 4단계 : 탐구 ================= -->
+<section class="screen" id="s4">
+  <div class="wrap pagepad" style="max-width:960px">
+    <div class="pickedbar" id="picked4"></div>
+    <h2 class="sect-title">🔎 왜 하필 그곳일까?</h2>
+    <p class="sect-sub">내가 짠 일정 속 장소들이 <b>왜 그 자리에</b> 생겼고 <b>왜 유명해졌는지</b> 조사하고 생각을 정리해 봅시다. 지형·기후·교통·역사·산업 같은 지리적 이유를 찾아보세요.</p>
+    <div id="quizArea"></div>
+    <div class="floatnav"><div class="wrap inner">
+      <button class="btn ghost" data-go="3">← 일정표로 돌아가기</button>
+      <button class="btn primary" id="toStep5">제출 미리보기 →</button>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= 5단계 : 제출 ================= -->
+<section class="screen" id="s5">
+  <div class="wrap pagepad" style="max-width:1000px">
+    <div class="card noprint" style="padding:16px 20px;margin-bottom:16px">
+      <div class="row" style="margin-bottom:8px"><b style="font-size:15px">✅ 제출 전 점검</b><span class="grow"></span><b id="progPct" style="color:#C55A34">0%</b></div>
+      <div class="progbar"><i id="progBar" style="width:0%"></i></div>
+      <div class="checklist" id="checkList"></div>
+    </div>
+
+    <div class="reportwrap">
+      <div id="report"></div>
+      <div class="gradebox noprint" style="border-top:2px solid var(--line);background:var(--bg2)">
+        <button class="btn primary" id="btnPdf">🖨️ PDF로 저장하기</button>
+        <button class="btn mint" id="btnPng">🖼️ 이미지(PNG)로 저장</button>
+        <button class="btn ghost" id="btnJson">📦 계획 파일(JSON) 내보내기</button>
+      </div>
+    </div>
+
+    <div class="floatnav noprint"><div class="wrap inner">
+      <button class="btn ghost" data-go="4">← 탐구 질문으로</button>
+      <span class="tiny muted">🖨️ PDF 저장은 인쇄창에서 <b>“대상 → PDF로 저장”</b>을 선택하면 됩니다.</span>
+    </div></div>
+  </div>
+</section>
+
+<!-- 모달 -->
+<div class="modal" id="modal"><div class="veil"></div><div class="box" id="modalBox"></div></div>
+<div id="toast"><div class="t"></div></div>
+<a id="dl" style="display:none"></a>
+<script>
+/* =======================================================================
+   한국 여행지 마켓 — 데이터
+   ======================================================================= */
+"use strict";
+
+/* 통계청(KOSTAT) 시·도 코드 */
+const SIDO = {
+  "서울특별시":{c:"11",s:"서울",col:"#FFD9C6"}, "부산광역시":{c:"21",s:"부산",col:"#CDE9FF"},
+  "대구광역시":{c:"22",s:"대구",col:"#FFE0E9"}, "인천광역시":{c:"23",s:"인천",col:"#D6F1E9"},
+  "광주광역시":{c:"24",s:"광주",col:"#E6DEFF"}, "대전광역시":{c:"25",s:"대전",col:"#FFF0C8"},
+  "울산광역시":{c:"26",s:"울산",col:"#D9EEDC"}, "세종특별자치시":{c:"29",s:"세종",col:"#E3EAFF"},
+  "경기도":{c:"31",s:"경기",col:"#FFE7D2"}, "강원도":{c:"32",s:"강원",col:"#DCEEFF"},
+  "충청북도":{c:"33",s:"충북",col:"#E8F5D8"}, "충청남도":{c:"34",s:"충남",col:"#FFEBD6"},
+  "전라북도":{c:"35",s:"전북",col:"#FFE2E2"}, "전라남도":{c:"36",s:"전남",col:"#D9F2E4"},
+  "경상북도":{c:"37",s:"경북",col:"#EFE6D6"}, "경상남도":{c:"38",s:"경남",col:"#D8ECF6"},
+  "제주특별자치도":{c:"39",s:"제주",col:"#FFEFC7"}
+};
+
+/* 지역 상품 카드 60선
+   R(시도, 시군구명, 이모지, 상품명, 해시태그, 계절, 계절설명, 난이도, 난이도설명, 소개, 중심좌표, 대표장소) */
+function R(sido,gu,emoji,title,tags,seasons,seasonText,diff,diffNote,blurb,center,pois,alias){
+  return {id:sido+"-"+gu, sido, gu, emoji, title, tags, seasons, seasonText, diff, diffNote, blurb,
+          center, pois:pois.map(p=>({name:p[0],lat:p[1],lng:p[2],kind:p[3]||"spot"})),
+          alias: alias || [gu]};
+}
+const REGIONS = [
+/* ── 서울 ── */
+R("서울특별시","종로구","🏯","600년 도읍 골목 산책 세트",["#조선왕궁","#북촌한옥마을","#한양도성","#인왕산","#광장시장"],["봄","가을"],"봄·가을 (궁궐 단풍과 꽃)",1,"지하철만으로 거의 다 갈 수 있어요","조선의 수도가 왜 이 자리에 놓였는지, 산과 하천을 따라 걸으며 확인할 수 있는 곳.",[37.573,126.979],
+[["경복궁",37.5796,126.9770,"culture"],["창덕궁 후원",37.5794,126.9910,"culture"],["북촌한옥마을",37.5826,126.9830,"culture"],["광장시장",37.5701,126.9997,"food"],["인왕산 성곽길",37.5794,126.9585,"nature"],["청계천 광통교",37.5696,126.9784,"nature"]]),
+R("서울특별시","마포구","🌇","한강 노을과 골목 감성 패키지",["#한강공원","#하늘공원","#연남동","#망원시장","#난지도"],["봄","가을"],"가을 (억새와 노을)",1,"버스·지하철로 이동이 아주 편해요","쓰레기 매립지가 억새 언덕이 된 하늘공원처럼, 도시가 스스로를 고쳐 쓴 흔적이 많은 동네.",[37.566,126.901],
+[["하늘공원",37.5700,126.8830,"nature"],["망원한강공원",37.5520,126.8960,"nature"],["경의선숲길 연남동",37.5600,126.9250,"spot"],["망원시장",37.5560,126.9030,"food"],["홍대 걷고싶은거리",37.5550,126.9240,"spot"]]),
+R("서울특별시","강남구","🏙️","계획도시 탐구 시티투어",["#강남개발","#봉은사","#코엑스","#양재천","#선정릉"],["봄","가을","겨울"],"사계절 (실내 코스가 많아요)",1,"지하철 2·9호선으로 접근 최상","1970년대 논밭이 어떻게 격자형 도시가 되었는지, 도시지리를 눈으로 읽는 코스.",[37.517,127.047],
+[["봉은사",37.5150,127.0574,"culture"],["코엑스·별마당도서관",37.5115,127.0595,"spot"],["선릉과 정릉",37.5045,127.0490,"culture"],["가로수길",37.5205,127.0230,"spot"],["양재천 산책로",37.4900,127.0500,"nature"]]),
+/* ── 부산 ── */
+R("부산광역시","해운대구","🌊","바다와 마천루가 만나는 도시",["#해운대해수욕장","#동백섬","#달맞이길","#블루라인파크","#센텀시티"],["여름","가을"],"여름·초가을 (바다 시즌)",2,"KTX 부산역에서 지하철 40분","백사장 바로 뒤에 초고층 빌딩이 서 있는, 세계에서도 드문 해안 도시 풍경.",[35.163,129.163],
+[["해운대해수욕장",35.1587,129.1604,"nature"],["동백섬 누리마루",35.1533,129.1520,"nature"],["청사포 다릿돌전망대",35.1585,129.1980,"spot"],["달맞이길",35.1560,129.1830,"spot"],["송정해수욕장",35.1786,129.1996,"nature"]]),
+R("부산광역시","영도구","🐟","섬 속의 부산, 절벽 산책",["#태종대","#흰여울문화마을","#해식애","#피란수도","#국립해양박물관"],["봄","가을"],"봄·가을 (해안 산책하기 좋은 때)",2,"부산역에서 버스로 30분","다리를 건너야 닿는 섬. 파도가 깎아낸 해식애와 피란민이 만든 마을이 겹쳐 있어요.",[35.091,129.068],
+[["태종대 유원지",35.0537,129.0870,"nature"],["흰여울문화마을",35.0790,129.0430,"spot"],["국립해양박물관",35.0790,129.0800,"culture"],["절영해안산책로",35.0740,129.0480,"nature"],["영도대교",35.0980,129.0360,"culture"]]),
+R("부산광역시","중구","🧺","원도심 계단과 시장 투어",["#자갈치시장","#국제시장","#보수동책방골목","#용두산공원","#40계단"],["봄","가을","겨울"],"사계절 (실내 시장 중심)",1,"부산역에서 지하철 두 정거장","산비탈에 빼곡히 들어선 집과 계단, 그리고 항구. 부산이 어떻게 커졌는지 알 수 있는 곳.",[35.106,129.032],
+[["자갈치시장",35.0966,129.0306,"food"],["국제시장",35.1010,129.0290,"food"],["보수동 책방골목",35.1030,129.0250,"spot"],["용두산공원 부산타워",35.1010,129.0325,"spot"],["부평깡통야시장",35.1013,129.0264,"food"]]),
+/* ── 대구 ── */
+R("대구광역시","중구","☕","근대골목과 대프리카 산책",["#근대골목","#서문시장","#김광석길","#계산성당","#약령시"],["봄","가을"],"봄·가을 (여름은 정말 더워요)",1,"동대구역에서 지하철 10분","분지 지형 때문에 한국에서 가장 더운 도시. 그 더위가 만든 생활문화까지 살펴보세요.",[35.869,128.594],
+[["서문시장",35.8690,128.5830,"food"],["김광석다시그리기길",35.8640,128.6000,"spot"],["계산성당",35.8680,128.5900,"culture"],["청라언덕",35.8690,128.5870,"spot"],["약령시 한의약박물관",35.8680,128.5920,"culture"]]),
+/* ── 인천 ── */
+R("인천광역시","중구","⚓","개항장과 섬으로 가는 문",["#개항장","#차이나타운","#월미도","#자유공원","#신포시장"],["봄","가을"],"봄·가을 (바닷바람 산책)",1,"수도권 전철로 바로 갈 수 있어요","1883년 개항 이후 세계와 만난 항구. 근대 건축과 짜장면의 고향이 한자리에 있어요.",[37.473,126.622],
+[["인천 차이나타운",37.4750,126.6180,"food"],["월미도 문화의거리",37.4740,126.5970,"spot"],["자유공원",37.4740,126.6220,"nature"],["신포국제시장",37.4700,126.6260,"food"],["연안여객터미널",37.4520,126.5960,"spot"]]),
+R("인천광역시","강화군","🛡️","지붕 없는 역사박물관 섬",["#고인돌유적","#강화갯벌","#마니산","#강화인삼","#고려궁지"],["봄","가을"],"봄·가을 (갯벌과 산행 모두 좋아요)",2,"서울에서 버스 1시간 30분, 섬 안 이동은 차가 편해요","선사시대 고인돌부터 고려·조선의 방어시설까지, 한국사 전체가 한 섬에 쌓여 있어요.",[37.747,126.488],
+[["강화 부근리 고인돌",37.7580,126.4300,"culture"],["마니산 참성단",37.6120,126.4300,"nature"],["고려궁지",37.7470,126.4850,"culture"],["초지진",37.6300,126.5200,"culture"],["동막해변 갯벌",37.5950,126.4400,"nature"]]),
+/* ── 광주 ── */
+R("광주광역시","동구","⛰️","예술의 거리와 무등산",["#무등산주상절리","#국립아시아문화전당","#양림동","#5·18사적지","#충장로"],["봄","가을"],"가을 (무등산 단풍과 억새)",2,"광주송정역에서 지하철·버스 30분","도시 바로 옆에 주상절리 봉우리가 솟은 곳. 화산이 남긴 돌기둥을 걸어서 만날 수 있어요.",[35.146,126.923],
+[["국립아시아문화전당",35.1465,126.9195,"culture"],["무등산 입석대·서석대",35.1180,127.0000,"nature"],["양림동 근대역사마을",35.1400,126.9130,"culture"],["충장로",35.1480,126.9160,"spot"],["5·18민주광장",35.1470,126.9190,"culture"]]),
+/* ── 대전 ── */
+R("대전광역시","유성구","🔬","온천과 과학의 도시",["#유성온천","#대덕연구단지","#국립중앙과학관","#계룡산","#갑천"],["가을","겨울"],"겨울 (온천 시즌)",1,"대전역·서대전역에서 30분 이내","땅속에서 온천이 솟고 땅 위에서는 연구소가 모인, 아주 독특한 조합의 도시.",[36.362,127.356],
+[["국립중앙과학관",36.3760,127.3760,"culture"],["유성온천 족욕체험장",36.3540,127.3440,"spot"],["한밭수목원",36.3680,127.3880,"nature"],["계룡산 갑사",36.3390,127.2130,"nature"],["엑스포과학공원 한빛탑",36.3760,127.3900,"spot"]]),
+/* ── 울산 ── */
+R("울산광역시","울주군","🐋","암각화와 영남알프스",["#반구대암각화","#영남알프스","#간절곶","#언양불고기","#억새평원"],["가을","겨울"],"가을 (억새) · 겨울(해맞이)",3,"울산역에서 버스 환승이 필요해요","7천 년 전 고래 사냥을 새긴 바위와, 해발 1,000m 능선의 억새밭이 한 군(郡) 안에 있어요.",[35.522,129.242],
+[["반구대 암각화",35.6070,129.1800,"culture"],["간절곶",35.3590,129.3600,"nature"],["신불산 억새평원",35.5540,129.0630,"nature"],["언양알프스시장",35.5680,129.1200,"food"],["진하해수욕장",35.3800,129.3400,"nature"]]),
+/* ── 세종 ── */
+R("세종특별자치시","세종특별자치시","🏙️","계획도시 실험실 견학",["#행정중심복합도시","#국립세종수목원","#이응다리","#세종호수공원","#도시계획"],["봄","가을"],"봄·가을 (도보 이동이 많아요)",1,"KTX 오송역에서 BRT로 20분","0에서부터 새로 그린 도시. 도로·공원·정부청사의 배치가 왜 이런지 읽어보세요.",[36.480,127.289],
+[["국립세종수목원",36.5010,127.2700,"nature"],["세종호수공원",36.5040,127.2600,"nature"],["이응다리(금강보행교)",36.4880,127.2830,"spot"],["국립세종도서관",36.5030,127.2570,"culture"],["밀마루전망대",36.4900,127.2620,"spot"]],["세종특별자치시","세종시","세종"]),
+/* ── 경기 ── */
+R("경기도","수원시","🏰","성곽 도시 한 바퀴",["#수원화성","#화성행궁","#세계문화유산","#팔달문시장","#정조"],["봄","가을"],"봄·가을 (성곽 걷기 최적)",1,"수도권 전철·버스로 아주 편해요","성벽을 따라 5.7km를 걸으면 조선 후기 계획도시의 설계도가 그대로 보여요.",[37.263,127.029],
+[["수원화성 장안문",37.2870,127.0130,"culture"],["화성행궁",37.2810,127.0130,"culture"],["방화수류정",37.2870,127.0180,"culture"],["팔달문시장",37.2760,127.0170,"food"],["광교호수공원",37.2870,127.0700,"nature"]]),
+R("경기도","가평군","🌲","물과 숲으로 떠나는 근교 여행",["#남이섬","#자라섬","#아침고요수목원","#북한강","#잣"],["봄","가을"],"가을 (단풍과 억새)",1,"ITX-청춘으로 서울에서 1시간","북한강이 만든 물길과 섬, 그리고 산자락 정원이 촘촘히 붙어 있는 근교 여행 1번지.",[37.831,127.510],
+[["남이섬",37.7900,127.5250,"nature"],["자라섬",37.8280,127.5230,"nature"],["아침고요수목원",37.7440,127.3600,"nature"],["쁘띠프랑스",37.7530,127.5170,"spot"],["잣향기푸른숲",37.7900,127.4300,"nature"]]),
+R("경기도","파주시","🕊️","분단의 경계에서 배우는 지리",["#임진각","#DMZ","#헤이리예술마을","#출판도시","#장단콩"],["봄","가을"],"가을 (하늘이 맑아 전망이 좋아요)",2,"경의중앙선+버스, DMZ 구역은 사전예약 필요","국경이 아닌 '휴전선'이 만든 특별한 경관. 지도 위 선이 삶을 어떻게 바꾸는지 볼 수 있어요.",[37.760,126.780],
+[["임진각 평화누리",37.8890,126.7400,"culture"],["도라전망대",37.8940,126.7000,"culture"],["헤이리예술마을",37.7920,126.6960,"spot"],["파주출판도시",37.7150,126.7080,"culture"],["프로방스마을",37.7900,126.7000,"spot"]]),
+R("경기도","양평군","🚲","두 강이 만나는 자리",["#두물머리","#세미원","#남한강자전거길","#용문사은행나무","#합수부"],["봄","가을"],"봄·가을 (자전거 타기 좋아요)",1,"경의중앙선이 강을 따라 달려요","북한강과 남한강이 합쳐지는 지점. 강의 합류가 만든 풍경과 마을을 관찰해보세요.",[37.492,127.488],
+[["두물머리",37.5320,127.3160,"nature"],["세미원",37.5340,127.3200,"nature"],["용문사 은행나무",37.5540,127.5560,"culture"],["양평물맑은시장",37.4920,127.4880,"food"],["남한강자전거길 능내역",37.5450,127.2600,"spot"]]),
+R("경기도","포천시","🌋","화산이 만든 협곡 탐사",["#한탄강주상절리","#비둘기낭폭포","#현무암","#하늘다리","#산정호수"],["봄","가을"],"봄·가을 (협곡 물빛이 예뻐요)",2,"동서울터미널에서 버스, 현지 이동은 차량 권장","용암이 흐르다 식은 자리를 강이 깎아 만든 협곡. 교과서 속 주상절리를 직접 만져볼 수 있어요.",[38.010,127.200],
+[["한탄강 하늘다리",38.0640,127.1550,"nature"],["비둘기낭폭포",38.0640,127.1620,"nature"],["산정호수",38.0900,127.3200,"nature"],["포천아트밸리",37.9800,127.2400,"spot"],["국립수목원 광릉숲",37.7480,127.1700,"nature"]]),
+R("경기도","안산시","🦀","갯벌과 섬, 그리고 공단",["#대부도","#시화호","#갯벌체험","#탄도항","#반월공단"],["봄","여름"],"봄·여름 (물때 확인은 필수!)",2,"수도권 전철 4호선+버스","방조제로 바다를 막았더니 생긴 호수와 육지가 된 섬. 인간이 바꾼 해안선을 볼 수 있어요.",[37.322,126.831],
+[["대부도",37.2600,126.5800,"nature"],["탄도항 누에섬",37.1900,126.6100,"nature"],["시화나래 조력문화관",37.3100,126.6000,"culture"],["안산갈대습지공원",37.3130,126.7300,"nature"],["구봉도 낙조전망대",37.2900,126.5600,"nature"]]),
+/* ── 강원 ── */
+R("강원도","강릉시","☕","동해 첫 햇살과 커피 한 잔",["#경포대","#정동진","#오죽헌","#안목커피거리","#초당순두부"],["여름","겨울"],"여름(해수욕) · 겨울(해돋이)",2,"KTX로 서울에서 2시간, 시내버스 편리","태백산맥을 넘자마자 펼쳐지는 동해. 산과 바다의 거리가 가장 짧은 도시 중 하나예요.",[37.752,128.876],
+[["경포해변",37.8000,128.9080,"nature"],["정동진역",37.6900,129.0350,"spot"],["오죽헌",37.7790,128.8780,"culture"],["안목 커피거리",37.7730,128.9470,"food"],["초당순두부마을",37.7930,128.9060,"food"],["강릉중앙시장",37.7530,128.8960,"food"]]),
+R("강원도","속초시","🏔️","설악과 항구 사이",["#설악산","#아바이마을","#대포항","#영금정","#실향민음식"],["가을","겨울"],"가을 (설악산 단풍)",2,"서울고속터미널에서 버스 2시간 20분","1천 미터 넘는 산과 항구가 10km 안에 붙어 있는 도시. 실향민이 만든 음식문화도 특별해요.",[38.207,128.591],
+[["설악산 소공원·권금성",38.1690,128.4980,"nature"],["아바이마을 갯배",38.2020,128.5940,"food"],["대포항",38.1750,128.5960,"food"],["영금정",38.2130,128.6000,"nature"],["속초관광수산시장",38.2060,128.5910,"food"]]),
+R("강원도","평창군","⛷️","해발 700미터의 겨울",["#대관령","#양떼목장","#월정사전나무숲","#고랭지","#동계올림픽"],["겨울","여름"],"겨울(설경·스키) · 여름(피서)",3,"KTX 진부역·평창역, 이후 버스 환승","'해발 700m'가 브랜드가 된 곳. 고도가 기후와 농업을 어떻게 바꾸는지 배우기 좋아요.",[37.560,128.480],
+[["대관령 양떼목장",37.6870,128.7300,"nature"],["월정사 전나무숲길",37.7310,128.5920,"nature"],["알펜시아·올림픽파크",37.6600,128.6700,"spot"],["육백마지기",37.4400,128.5000,"nature"],["봉평 이효석문학관",37.6000,128.3400,"culture"]]),
+R("강원도","정선군","🚞","산 위의 마을과 오일장",["#정선아리랑시장","#병방치스카이워크","#레일바이크","#석회암","#곤드레"],["가을","겨울"],"가을 (감입곡류와 단풍)",4,"서울에서 3시간 이상, 마을 간 버스가 드물어요","강이 산을 파고들며 굽이치는 감입곡류의 교과서. 폐광 이후의 변화도 함께 볼 수 있어요.",[37.380,128.660],
+[["정선아리랑시장",37.3800,128.6600,"food"],["병방치 스카이워크",37.3670,128.6900,"nature"],["구절리역 레일바이크",37.4800,128.7600,"spot"],["화암동굴",37.3200,128.7600,"nature"],["민둥산 억새",37.2400,128.7300,"nature"]]),
+R("강원도","춘천시","🌊","호수 도시의 하루",["#의암호","#소양강댐","#닭갈비","#김유정문학촌","#호반도시"],["봄","가을"],"봄·가을 (호수 산책)",1,"ITX-청춘·경춘선으로 1시간 20분","댐이 만든 인공 호수가 도시를 둘러싼 곳. 물과 도시의 관계를 관찰하기 좋아요.",[37.881,127.730],
+[["소양강댐",37.9470,127.8130,"nature"],["의암호 스카이워크",37.8680,127.7130,"spot"],["김유정문학촌",37.8180,127.6600,"culture"],["명동 닭갈비골목",37.8790,127.7290,"food"],["청평사",37.9400,127.8300,"culture"]]),
+R("강원도","인제군","🌿","원시림과 계곡 트레킹",["#자작나무숲","#내린천","#래프팅","#백담사","#곰배령"],["여름","가을"],"여름(래프팅) · 겨울(자작나무 설경)",4,"대중교통이 매우 적어 이동 계획이 중요해요","사람보다 나무가 훨씬 많은 군(郡). 우리나라에서 산림 비율이 가장 높은 지역 중 하나예요.",[38.070,128.170],
+[["원대리 자작나무숲",38.0200,128.1000,"nature"],["백담사",38.1800,128.3600,"culture"],["내린천 래프팅",38.0000,128.2000,"spot"],["대암산 용늪",38.2400,128.1300,"nature"],["곰배령",38.0400,128.3600,"nature"]]),
+R("강원도","삼척시","🕳️","석회암이 빚은 동굴 나라",["#환선굴","#대금굴","#카르스트","#장호항","#해양레일바이크"],["봄","여름"],"봄·여름 (동굴은 사계절 15℃)",3,"동해역에서 버스, 동굴까지 추가 이동 필요","석회암이 녹아 만든 동굴이 수백 개. 카르스트 지형을 몸으로 배우는 최고의 교실.",[37.450,129.165],
+[["환선굴",37.2400,129.0700,"nature"],["대금굴",37.2400,129.0700,"nature"],["장호항 투명카약",37.2400,129.3000,"spot"],["죽서루",37.4430,129.1650,"culture"],["해양레일바이크 궁촌역",37.3200,129.2600,"spot"]]),
+R("강원도","영월군","🏞️","강이 굽이도는 곳",["#한반도지형","#선암마을","#청령포","#동강","#감입곡류"],["봄","가을"],"봄·가을 (강물이 맑을 때)",3,"서울에서 버스 3시간, 명소 간 거리가 멀어요","한반도를 꼭 닮은 지형이 실제로 강물이 깎아 만든 것. 하천 침식을 눈으로 확인해요.",[37.184,128.462],
+[["선암마을 한반도지형",37.2500,128.3000,"nature"],["장릉",37.1900,128.4600,"culture"],["청령포",37.1830,128.4500,"culture"],["동강 어라연",37.2200,128.5300,"nature"],["별마로천문대",37.1700,128.4800,"spot"]]),
+/* ── 충북 ── */
+R("충청북도","단양군","🪨","석회암 절벽과 남한강",["#도담삼봉","#고수동굴","#만천하스카이워크","#카르스트","#단양마늘"],["봄","가을"],"가을 (강안개와 단풍)",3,"중앙선 단양역, 명소 간 버스 배차가 적어요","남한강이 석회암 지대를 지나며 만든 절경. 강 한가운데 봉우리가 솟아 있어요.",[36.985,128.365],
+[["도담삼봉",36.9950,128.3400,"nature"],["고수동굴",36.9900,128.3600,"nature"],["만천하스카이워크",36.9770,128.3700,"spot"],["단양구경시장",36.9840,128.3650,"food"],["사인암",36.8900,128.3200,"nature"]]),
+R("충청북도","제천시","🌿","호수와 약초의 도시",["#청풍호","#의림지","#약초시장","#옥순봉출렁다리","#금수산"],["봄","가을"],"가을 (청풍호 단풍)",2,"중앙선 제천역, 시내버스로 이동 가능","댐이 만든 청풍호와 삼국시대 저수지 의림지. 물을 다스려온 역사를 비교해보세요.",[37.132,128.191],
+[["청풍호반 케이블카",36.9900,128.1800,"spot"],["의림지",37.1600,128.2100,"culture"],["옥순봉 출렁다리",36.9700,128.1700,"nature"],["제천약초시장",37.1330,128.2000,"food"],["배론성지",37.0700,128.0900,"culture"]]),
+R("충청북도","청주시","📖","인쇄술과 가로수길",["#직지","#고인쇄박물관","#상당산성","#플라타너스가로수길","#청남대"],["봄","가을"],"봄·가을 (가로수길이 예뻐요)",1,"KTX 오송역에서 20분, 시내버스 편리","세계 최초 금속활자본 《직지》가 태어난 도시. 내륙 교통의 요지이기도 해요.",[36.642,127.489],
+[["청주고인쇄박물관",36.6360,127.4650,"culture"],["상당산성",36.6480,127.5300,"culture"],["플라타너스 가로수길",36.6100,127.4400,"nature"],["청남대",36.4700,127.4900,"culture"],["수암골 벽화마을",36.6420,127.4930,"spot"]]),
+R("충청북도","보은군","🛕","속리산 아래 천년 사찰",["#법주사","#속리산","#문장대","#정이품송","#보은대추"],["가을"],"가을 (속리산 단풍 절정)",3,"청주에서 버스 1시간 30분, 배차 간격이 길어요","백두대간 한가운데. 물이 남·서로 갈라지는 분수계를 직접 넘어볼 수 있어요.",[36.489,127.729],
+[["법주사",36.5430,127.8300,"culture"],["문장대",36.5800,127.8500,"nature"],["정이품송",36.5400,127.8200,"nature"],["삼년산성",36.4900,127.7300,"culture"],["속리산 세조길",36.5400,127.8200,"nature"]]),
+/* ── 충남 ── */
+R("충청남도","보령시","🏖️","머드와 섬의 도시",["#대천해수욕장","#머드축제","#무창포신비의바닷길","#원산도","#해저터널"],["여름"],"여름 (머드축제와 해수욕)",2,"장항선 대천역, 해수욕장까지 버스 20분","조수간만의 차가 큰 서해. 갯벌 진흙이 관광 상품이 된 과정을 살펴보세요.",[36.333,126.613],
+[["대천해수욕장",36.3200,126.5150,"nature"],["무창포 신비의바닷길",36.2500,126.5300,"nature"],["보령머드테마파크",36.3200,126.5200,"spot"],["원산도·보령해저터널",36.3400,126.4000,"spot"],["성주사지",36.3200,126.6600,"culture"]]),
+R("충청남도","공주시","👑","백제의 왕도 웅진",["#공산성","#무령왕릉","#세계유산","#마곡사","#공주밤"],["봄","가을"],"봄·가을 (금강 산책하기 좋아요)",2,"KTX 공주역·시외버스, 시내 도보 가능","금강이 감싸 안은 방어에 유리한 지형. 백제가 왜 여기로 도읍을 옮겼는지 보입니다.",[36.447,127.119],
+[["공산성",36.4660,127.1240,"culture"],["무령왕릉과 왕릉원",36.4680,127.1140,"culture"],["국립공주박물관",36.4680,127.1150,"culture"],["마곡사",36.5500,126.9700,"culture"],["공주산성시장",36.4640,127.1250,"food"]]),
+R("충청남도","부여군","🪷","사비, 연꽃이 피는 옛 도읍",["#부소산성","#낙화암","#궁남지","#정림사지","#백제문화단지"],["여름","가을"],"여름 (궁남지 연꽃)",2,"공주·논산에서 버스, 읍내는 도보권","백마강이 휘감은 백제의 마지막 수도. 연못과 절터에 도시계획의 흔적이 남아 있어요.",[36.276,126.910],
+[["부소산성·낙화암",36.2820,126.9130,"culture"],["궁남지",36.2720,126.9110,"culture"],["정림사지 오층석탑",36.2790,126.9130,"culture"],["백제문화단지",36.3100,126.9200,"culture"],["국립부여박물관",36.2780,126.9160,"culture"]]),
+R("충청남도","태안군","🏜️","해안국립공원의 모래언덕",["#신두리해안사구","#꽃지해변","#안면도","#천리포수목원","#서해낙조"],["봄","여름","가을"],"여름(해수욕) · 가을(낙조)",3,"서울에서 버스 2시간 30분, 해변 간 이동은 차량이 편해요","바람이 모래를 쌓아 만든 해안사구가 국내 최대 규모로 남아 있는 곳.",[36.746,126.298],
+[["신두리 해안사구",36.8200,126.1900,"nature"],["꽃지해수욕장",36.5100,126.3300,"nature"],["천리포수목원",36.7900,126.1500,"nature"],["안면도자연휴양림",36.4800,126.3400,"nature"],["만리포해수욕장",36.7900,126.1400,"nature"]]),
+/* ── 전북 ── */
+R("전라북도","전주시","🍚","한옥과 비빔밥의 도시",["#전주한옥마을","#경기전","#비빔밥","#남부시장야시장","#한지"],["봄","가을"],"봄·가을 (한옥마을 산책)",1,"KTX 전주역, 시내버스로 20분","조선 왕조의 뿌리이자 넓은 호남평야의 중심. 풍요로운 농업이 음식문화를 키웠어요.",[35.824,127.148],
+[["전주한옥마을",35.8150,127.1530,"culture"],["경기전",35.8160,127.1500,"culture"],["전동성당",35.8140,127.1490,"culture"],["남부시장 야시장",35.8120,127.1440,"food"],["오목대",35.8170,127.1530,"spot"],["덕진공원",35.8480,127.1300,"nature"]]),
+R("전라북도","남원시","🌸","춘향의 고을과 지리산 자락",["#광한루원","#지리산","#뱀사골","#추어탕","#춘향제"],["봄","가을"],"봄(춘향제) · 가을(지리산 단풍)",3,"KTX 남원역, 지리산 방면은 버스 환승","소설 《춘향전》의 무대이자 지리산으로 들어가는 관문 도시.",[35.417,127.390],
+[["광한루원",35.4030,127.3800,"culture"],["지리산 뱀사골계곡",35.3400,127.5400,"nature"],["실상사",35.4300,127.5600,"culture"],["춘향테마파크",35.4000,127.3830,"spot"],["남원 추어탕거리",35.4050,127.3850,"food"]]),
+R("전라북도","고창군","🌾","고인돌과 청보리밭",["#고창고인돌유적","#청보리밭","#선운사","#복분자","#갯벌세계유산"],["봄","가을"],"봄 (청보리밭) · 가을(꽃무릇)",3,"고속버스 3시간, 명소 간 이동은 차량 권장","세계유산 고인돌과 세계유산 갯벌을 한 군에서 볼 수 있는 흔치 않은 곳.",[35.436,126.702],
+[["고창 고인돌유적",35.4600,126.7400,"culture"],["학원농장 청보리밭",35.4800,126.7800,"nature"],["선운사",35.4970,126.5860,"culture"],["고창읍성(모양성)",35.4340,126.7000,"culture"],["구시포해수욕장",35.4900,126.5000,"nature"]]),
+R("전라북도","부안군","🌊","채석강과 갯벌 염전",["#채석강","#변산반도","#곰소염전","#퇴적암","#젓갈"],["봄","가을"],"봄·가을 (썰물 시간 확인 필수)",3,"고속버스 3시간, 반도 내 순환버스 이용","책을 쌓아놓은 듯한 퇴적암 절벽. 지층이 만들어진 순서를 눈으로 읽을 수 있어요.",[35.732,126.733],
+[["채석강",35.6200,126.4600,"nature"],["내소사",35.6200,126.5800,"culture"],["곰소염전",35.6100,126.6300,"nature"],["새만금방조제",35.7900,126.5400,"spot"],["직소폭포",35.6500,126.5700,"nature"]]),
+R("전라북도","무주군","✨","덕유산과 반딧불이",["#덕유산향적봉","#반딧불이","#머루와인","#태권도원","#구천동계곡"],["여름","겨울"],"겨울(설경·스키) · 여름(계곡)",4,"대전에서 버스 1시간 30분, 산간 이동 필요","공기가 맑아야만 사는 반딧불이가 천연기념물로 보호되는 청정 산간 지역.",[36.007,127.661],
+[["덕유산 향적봉",35.8600,127.7500,"nature"],["무주덕유산리조트 곤돌라",35.8900,127.7400,"spot"],["태권도원",36.0000,127.6600,"culture"],["무주반디랜드",36.0100,127.6800,"culture"],["구천동계곡 33경",35.9000,127.7300,"nature"]]),
+/* ── 전남 ── */
+R("전라남도","여수시","🌉","밤바다와 섬의 도시",["#여수밤바다","#오동도","#돌산대교","#향일암","#갓김치"],["봄","여름"],"봄·여름 (해상케이블카와 밤바다)",3,"KTX 여수엑스포역, 시내버스로 이동 가능","리아스식 해안에 317개의 섬. 복잡한 해안선이 어떻게 만들어졌는지 살펴보세요.",[34.760,127.662],
+[["오동도",34.7440,127.7580,"nature"],["돌산공원·거북선대교",34.7380,127.7480,"spot"],["여수해상케이블카",34.7420,127.7500,"spot"],["향일암",34.5980,127.8180,"culture"],["여수낭만포차거리",34.7400,127.7360,"food"]]),
+R("전라남도","순천시","🦆","습지와 정원의 도시",["#순천만습지","#갈대밭","#국가정원","#흑두루미","#낙안읍성"],["가을","겨울"],"가을(갈대) · 겨울(철새)",2,"KTX 순천역, 시내버스로 30분","연안 습지가 도시의 자산이 된 사례. 갯벌이 왜 중요한지 배우기 딱 좋아요.",[34.951,127.487],
+[["순천만습지 갈대밭",34.8850,127.5090,"nature"],["순천만국가정원",34.9250,127.5010,"nature"],["낙안읍성 민속마을",34.9060,127.3400,"culture"],["선암사",35.0000,127.3300,"culture"],["순천드라마촬영장",34.9400,127.5000,"spot"]]),
+R("전라남도","담양군","🎋","대나무 숲과 정자의 고장",["#죽녹원","#메타세쿼이아길","#소쇄원","#관방제림","#떡갈비"],["여름","가을"],"여름(대숲 그늘) · 가을(단풍길)",2,"광주에서 버스 40분, 읍내는 도보권","따뜻한 기후 덕에 대나무가 잘 자라는 곳. 기후가 특산물을 만든 대표 사례예요.",[35.321,126.988],
+[["죽녹원",35.3230,126.9880,"nature"],["메타세쿼이아 가로수길",35.3160,127.0000,"nature"],["소쇄원",35.2200,126.9700,"culture"],["관방제림",35.3230,126.9880,"nature"],["담양국수거리",35.3230,126.9870,"food"]]),
+R("전라남도","보성군","🍃","초록 계단, 차밭의 언덕",["#보성녹차밭","#대한다원","#율포해수욕장","#차","#득량만"],["봄","여름"],"봄 (새순이 돋는 차밭)",3,"광주·순천에서 버스, 차밭까지 다시 버스","안개가 잦고 배수가 잘 되는 구릉. 왜 여기가 차 산지가 되었는지 지형에서 답을 찾아요.",[34.771,127.080],
+[["대한다원 녹차밭",34.7300,127.0700,"nature"],["율포솔밭해수욕장",34.7100,127.1400,"nature"],["보성차밭빛축제장",34.7300,127.0700,"spot"],["태백산맥문학관",34.8300,127.2000,"culture"],["제암산자연휴양림",34.8400,127.0600,"nature"]]),
+R("전라남도","완도군","🐚","청정 바다의 맛",["#전복","#청산도","#슬로시티","#해조류양식","#장보고"],["봄","가을"],"봄 (청산도 유채와 슬로길)",4,"광주에서 버스 3시간, 섬은 배 시간표 확인 필수","전복 생산량 전국 1위. 조류가 빠른 다도해가 어떻게 양식업의 무대가 되었을까요?",[34.311,126.755],
+[["완도타워",34.3100,126.7550,"spot"],["청산도 슬로길",34.1700,126.8900,"nature"],["정도리 구계등",34.2900,126.7100,"nature"],["장보고기념관",34.3100,126.7000,"culture"],["완도수목원",34.3600,126.7300,"nature"]]),
+R("전라남도","신안군","💜","천사의 섬, 색의 실험",["#퍼플섬","#증도태평염전","#천일염","#슬로시티","#다도해"],["봄","가을"],"봄·가을 (배 타기 좋은 날씨)",5,"목포까지 이동 후 배 또는 연륙교, 시간표가 관건","1,000개가 넘는 섬으로 이루어진 군(郡). 섬 전체를 보라색으로 칠해 관광지가 된 곳도 있어요.",[34.833,126.351],
+[["퍼플섬(반월·박지도)",34.7500,126.1200,"spot"],["증도 태평염전",34.9700,126.1500,"nature"],["증도 짱뚱어다리",34.9700,126.1600,"nature"],["엘도라도리조트",34.9700,126.1300,"spot"],["흑산도",34.6800,125.4300,"nature"]]),
+/* ── 경북 ── */
+R("경상북도","경주시","🏛️","지붕 없는 박물관",["#불국사","#석굴암","#대릉원","#첨성대","#세계유산"],["봄","가을"],"봄(벚꽃) · 가을(단풍)",2,"KTX 신경주역, 시내버스·자전거로 이동 편리","1,000년 신라의 수도. 도시 전체가 유적이라 걷는 만큼 배우는 곳.",[35.856,129.225],
+[["불국사",35.7900,129.3320,"culture"],["석굴암",35.7950,129.3490,"culture"],["대릉원 천마총",35.8380,129.2100,"culture"],["첨성대",35.8350,129.2190,"culture"],["동궁과 월지",35.8350,129.2270,"culture"],["황리단길",35.8370,129.2090,"food"]]),
+R("경상북도","안동시","🎭","선비와 탈의 고장",["#하회마을","#도산서원","#하회탈","#간고등어","#세계유산"],["가을"],"가을 (하회마을 단풍과 축제)",3,"KTX 안동역, 하회마을은 버스로 40분","낙동강이 마을을 감싸 도는 물돌이동. 지형이 마을 형태를 결정한 대표 사례입니다.",[36.568,128.729],
+[["하회마을",36.5390,128.5180,"culture"],["부용대",36.5430,128.5170,"nature"],["도산서원",36.7280,128.9160,"culture"],["월영교",36.5590,128.7300,"spot"],["안동구시장 찜닭골목",36.5670,128.7290,"food"]]),
+R("경상북도","영덕군","🦀","대게와 블루로드",["#영덕대게","#강구항","#블루로드","#풍력발전단지","#해맞이공원"],["겨울","봄"],"겨울~봄 (대게 제철)",4,"동해선 영덕역, 해안 이동은 버스 배차가 적어요","찬 바닷물이 만나는 동해안. 왜 이곳 대게가 유명해졌는지 해류로 설명할 수 있어요.",[36.415,129.366],
+[["강구항",36.3600,129.3900,"food"],["영덕 해맞이공원",36.4300,129.4300,"nature"],["영덕풍력발전단지",36.4300,129.4200,"spot"],["블루로드 B코스",36.4100,129.4200,"nature"],["고래불해수욕장",36.5800,129.4300,"nature"]]),
+R("경상북도","울릉군","🌋","화산이 만든 절해고도",["#독도","#성인봉","#나리분지","#조면암","#오징어"],["여름","가을"],"여름·초가을 (파도가 잔잔한 때)",5,"포항·강릉에서 배로 3시간 이상, 결항 가능성 필수 확인","바다 밑에서 솟아오른 화산섬. 칼데라 분지와 급경사 지형을 직접 걸어볼 수 있어요.",[37.484,130.905],
+[["도동항",37.4790,130.9050,"spot"],["성인봉",37.5010,130.8650,"nature"],["나리분지",37.5150,130.8650,"nature"],["관음도",37.5400,130.9200,"nature"],["봉래폭포",37.4900,130.8900,"nature"],["독도전망대",37.4830,130.9080,"spot"]]),
+R("경상북도","문경시","⛏️","고갯길과 석탄의 기억",["#문경새재","#조령","#석탄박물관","#철로자전거","#오미자"],["봄","가을"],"가을 (새재 단풍길)",3,"점촌시외버스터미널, 명소 간 버스 환승 필요","영남과 한양을 잇던 고갯길. 산맥이 사람의 길을 어떻게 결정했는지 볼 수 있어요.",[36.587,128.187],
+[["문경새재 제1관문",36.7500,128.0800,"culture"],["문경석탄박물관",36.8300,128.1000,"culture"],["철로자전거 진남역",36.5700,128.1900,"spot"],["고모산성",36.5700,128.1900,"culture"],["에코랄라",36.8300,128.1000,"spot"]]),
+R("경상북도","영주시","📚","서원과 소백산",["#부석사","#소수서원","#선비촌","#소백산","#영주사과"],["가을"],"가을 (부석사 은행나무와 소백산)",3,"중앙선 영주역, 부석사까지 버스 1시간","우리나라 최초의 서원이 세워진 곳. 산지 분지의 기후가 사과 산지를 만들었어요.",[36.806,128.624],
+[["부석사 무량수전",36.9970,128.6870,"culture"],["소수서원",36.9300,128.5700,"culture"],["선비촌",36.9300,128.5700,"culture"],["소백산 비로봉",36.9560,128.4850,"nature"],["무섬마을",36.7700,128.5500,"culture"]]),
+/* ── 경남 ── */
+R("경상남도","통영시","⛵","한산도와 동피랑",["#동피랑벽화마을","#한산도","#굴양식","#케이블카","#충무김밥"],["봄","가을"],"봄 (바다가 잔잔하고 굴이 맛있어요)",3,"서울에서 고속버스 4시간, 시내 이동은 버스","섬과 섬 사이 좁은 물길이 만든 항구 도시. 이순신의 해전과도 이어져 있어요.",[34.854,128.433],
+[["동피랑 벽화마을",34.8450,128.4260,"spot"],["통영케이블카 미륵산",34.8300,128.4400,"nature"],["통영중앙시장",34.8450,128.4230,"food"],["한산도 제승당",34.7800,128.4800,"culture"],["이순신공원",34.8300,128.4500,"culture"]]),
+R("경상남도","남해군","🌾","다랭이논과 바다",["#가천다랭이마을","#독일마을","#보리암","#계단식논","#남해유자"],["봄","가을"],"봄·가을 (다랭이논이 가장 예쁠 때)",4,"진주·부산에서 버스, 섬 안 이동은 차량 권장","산비탈을 계단처럼 깎아 만든 논. 좁은 평지를 극복한 사람들의 지혜가 담겨 있어요.",[34.838,127.892],
+[["가천 다랭이마을",34.7200,127.9000,"nature"],["독일마을",34.8300,128.0500,"spot"],["금산 보리암",34.7500,127.9800,"culture"],["상주은모래비치",34.7100,127.9600,"nature"],["남해대교",34.9300,127.8900,"spot"]]),
+R("경상남도","거제시","🚢","해금강과 조선소의 섬",["#바람의언덕","#외도보타니아","#해금강","#조선산업","#포로수용소"],["봄","여름"],"봄·여름 (유람선 운항 좋을 때)",3,"부산에서 버스 1시간 30분, 섬 안은 차량이 편해요","한국에서 두 번째로 큰 섬. 절경과 세계적인 조선소가 함께 있는 독특한 곳.",[34.881,128.621],
+[["바람의언덕",34.7700,128.6900,"nature"],["외도 보타니아",34.7400,128.7000,"nature"],["해금강",34.7400,128.6800,"nature"],["거제포로수용소유적공원",34.8800,128.6200,"culture"],["매미성",34.9100,128.7000,"spot"]]),
+R("경상남도","하동군","🍵","섬진강과 차의 고장",["#화개장터","#쌍계사","#섬진강","#하동녹차","#재첩"],["봄","가을"],"봄 (십리벚꽃길과 햇차)",3,"진주·순천에서 버스, 명소 간 이동 시간이 길어요","전라도와 경상도가 강을 사이에 두고 만나는 곳. 국경 아닌 경계의 문화가 있어요.",[35.067,127.751],
+[["화개장터",35.2100,127.6300,"food"],["쌍계사",35.2400,127.6500,"culture"],["최참판댁",35.1300,127.6200,"culture"],["섬진강 백사장",35.1000,127.7000,"nature"],["하동송림",35.0700,127.7500,"nature"]]),
+R("경상남도","합천군","📜","가야산과 팔만대장경",["#해인사","#팔만대장경","#가야산","#황매산억새","#영상테마파크"],["봄","가을"],"가을(단풍) · 봄(황매산 철쭉)",4,"대구·진주에서 버스, 해인사까지 추가 이동","목판 8만여 장이 700년 넘게 썩지 않은 비밀, 장경판전의 통풍 구조를 확인해보세요.",[35.567,128.166],
+[["해인사 장경판전",35.8010,128.0980,"culture"],["가야산 상왕봉",35.8200,128.1200,"nature"],["합천영상테마파크",35.5700,128.1800,"spot"],["황매산 억새·철쭉",35.5100,127.9900,"nature"],["합천호",35.5400,128.0500,"nature"]]),
+R("경상남도","진주시","🏮","남강과 유등의 도시",["#진주성","#촉석루","#유등축제","#진주비빔밥","#남강"],["가을"],"가을 (10월 유등축제)",2,"KTX 진주역, 시내버스로 15분","남강이 도시를 감싸며 방어선이 된 곳. 임진왜란 진주대첩의 무대이기도 해요.",[35.180,128.108],
+[["진주성·촉석루",35.1900,128.0800,"culture"],["국립진주박물관",35.1900,128.0790,"culture"],["진주중앙시장",35.1900,128.0850,"food"],["진양호 전망대",35.1700,128.0200,"nature"],["남강 유등축제장",35.1900,128.0830,"spot"]]),
+/* ── 제주 ── */
+R("제주특별자치도","제주시","🌋","화산섬의 북쪽",["#한라산","#오름","#용두암","#동문시장","#현무암"],["봄","가을"],"봄·가을 (바람이 덜 불어요)",3,"항공편 1시간, 섬 안은 렌터카·버스 이용","화산이 만든 오름 360여 개. 현무암 돌담과 밭담이 만든 독특한 경관도 놓치지 마세요.",[33.499,126.531],
+[["한라산 관음사탐방로",33.4200,126.5500,"nature"],["용두암",33.5150,126.5120,"nature"],["동문재래시장",33.5120,126.5270,"food"],["사려니숲길",33.4200,126.6400,"nature"],["함덕해수욕장",33.5430,126.6690,"nature"],["비자림",33.4900,126.8100,"nature"]]),
+R("제주특별자치도","서귀포시","🌴","폭포와 주상절리의 남쪽",["#성산일출봉","#천지연폭포","#주상절리대","#올레길","#감귤"],["봄","여름","가을"],"봄·가을 (올레길 걷기 최적)",3,"제주공항에서 버스 1시간, 섬 안 이동 시간 고려","한라산이 바람을 막아 겨울에도 따뜻한 남쪽. 감귤 산지가 된 기후 조건을 확인해요.",[33.253,126.560],
+[["성산일출봉",33.4580,126.9420,"nature"],["천지연폭포",33.2470,126.5540,"nature"],["대포 주상절리대",33.2380,126.4270,"nature"],["쇠소깍",33.2540,126.6150,"nature"],["서귀포올레시장",33.2500,126.5620,"food"],["카멜리아힐",33.2900,126.3700,"nature"]])
+];
+
+/* 일정 종류 */
+const KINDS = [
+  {k:"관광", e:"📸", c:"#FF8F6B", bg:"#FFE6DC"},
+  {k:"식사", e:"🍽️", c:"#E5793F", bg:"#FFF0E0"},
+  {k:"체험", e:"🎨", c:"#B49BF0", bg:"#EFE8FF"},
+  {k:"자연", e:"🌿", c:"#63CBB4", bg:"#DFF6F0"},
+  {k:"이동", e:"🚌", c:"#69B4F5", bg:"#E1F0FF"},
+  {k:"숙소", e:"🏨", c:"#FF7BA9", bg:"#FFE4EE"},
+  {k:"휴식", e:"☕", c:"#FFC93C", bg:"#FFF3D4"}
+];
+const KINDMAP = {}; KINDS.forEach(x=>KINDMAP[x.k]=x);
+</script>
+<script>
+/* =======================================================================
+   가벼운 지도 엔진 (Web Mercator, 외부 라이브러리 없음)
+   ======================================================================= */
+const SVGNS = "http://www.w3.org/2000/svg";
+const D2R = Math.PI/180;
+function projX(lng){ return (lng+180)/360*256; }
+function projY(lat){
+  const s = Math.max(-85.0511, Math.min(85.0511, lat))*D2R;
+  return (1 - Math.log(Math.tan(s) + 1/Math.cos(s))/Math.PI)/2*256;
+}
+function unprojLng(x){ return x/256*360 - 180; }
+function unprojLat(y){ const n = Math.PI*(1 - 2*y/256); return Math.atan(Math.sinh(n))/D2R; }
+function haversine(a,b){
+  const R=6371, dLat=(b.lat-a.lat)*D2R, dLng=(b.lng-a.lng)*D2R;
+  const s=Math.sin(dLat/2)**2 + Math.cos(a.lat*D2R)*Math.cos(b.lat*D2R)*Math.sin(dLng/2)**2;
+  return 2*R*Math.asin(Math.sqrt(s));
+}
+function el(tag,attrs){ const n=document.createElementNS(SVGNS,tag); if(attrs) for(const k in attrs) n.setAttribute(k,attrs[k]); return n; }
+
+class MiniMap {
+  constructor(host, opts={}){
+    this.host = host; this.opts = Object.assign({tiles:false, minZ:4, maxZ:17, pad:0.08}, opts);
+    this.svg = el("svg",{xmlns:SVGNS});
+    this.gTile = el("g",{class:"g-tile"});
+    this.gPoly = el("g",{class:"g-poly"});
+    this.gRoute= el("g",{class:"g-route"});
+    this.gMark = el("g",{class:"g-mark"});
+    this.svg.append(this.gTile,this.gPoly,this.gRoute,this.gMark);
+    host.insertBefore(this.svg, host.firstChild);
+    this.feats=[]; this.pathEls=new Map(); this.markers=[]; this.route=[];
+    this.cx=projX(127.8); this.cy=projY(36.2); this.z=6;
+    this.showTiles = !!opts.tiles;
+    this.w=300; this.h=300; this._raf=null; this._tiles=new Map();
+    this._resize(); this._bind();
+    if(window.ResizeObserver){ this._ro=new ResizeObserver(()=>{this._resize(); this.draw();}); this._ro.observe(host); }
+  }
+  _resize(){
+    const r=this.host.getBoundingClientRect();
+    this.w=Math.max(100,Math.round(r.width)); this.h=Math.max(100,Math.round(r.height));
+    this.svg.setAttribute("width",this.w); this.svg.setAttribute("height",this.h);
+    this.svg.setAttribute("viewBox",`0 0 ${this.w} ${this.h}`);
+  }
+  _bind(){
+    const s=this.svg; let drag=null, moved=0;
+    s.addEventListener("pointerdown",e=>{
+      if(e.button!==0) return;
+      drag={x:e.clientX,y:e.clientY,cx:this.cx,cy:this.cy}; moved=0;
+      s.setPointerCapture(e.pointerId);
+    });
+    s.addEventListener("pointermove",e=>{
+      if(!drag) return;
+      const sc=Math.pow(2,this.z), dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+      moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+      this.cx=drag.cx-dx/sc; this.cy=drag.cy-dy/sc; this.draw();
+    });
+    const end=e=>{ if(drag && moved<5 && this.opts.onClick){ const p=this.toLatLng(e); if(p) this.opts.onClick(p,e); } drag=null; };
+    s.addEventListener("pointerup",end); s.addEventListener("pointercancel",()=>{drag=null});
+    s.addEventListener("wheel",e=>{
+      e.preventDefault();
+      const r=s.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+      const before=this.screenToWorld(mx,my);
+      this.z=Math.max(this.opts.minZ,Math.min(this.opts.maxZ,this.z - Math.sign(e.deltaY)*0.42));
+      const after=this.screenToWorld(mx,my);
+      this.cx+=before.x-after.x; this.cy+=before.y-after.y; this.draw();
+    },{passive:false});
+  }
+  screenToWorld(sx,sy){ const sc=Math.pow(2,this.z); return {x:this.cx+(sx-this.w/2)/sc, y:this.cy+(sy-this.h/2)/sc}; }
+  toLatLng(e){
+    const r=this.svg.getBoundingClientRect();
+    const p=this.screenToWorld(e.clientX-r.left, e.clientY-r.top);
+    if(p.y<0||p.y>256) return null;
+    return {lat:unprojLat(p.y), lng:unprojLng(((p.x%256)+256)%256)};
+  }
+  zoomBy(d){ this.z=Math.max(this.opts.minZ,Math.min(this.opts.maxZ,this.z+d)); this.draw(); }
+  setFeatures(feats){
+    this.feats=feats; this.gPoly.textContent=""; this.pathEls.clear();
+    feats.forEach(f=>{
+      const p=el("path",{d:"", fill:f.fill||"#E4EDF2", stroke:f.stroke||"#FFFFFF", "stroke-width":f.sw||0.8,
+        "stroke-linejoin":"round","vector-effect":"non-scaling-stroke"});
+      p.style.cursor = f.pick? "pointer":"default";
+      if(f.pick){
+        p.addEventListener("pointerenter",()=>this.opts.onHover&&this.opts.onHover(f));
+        p.addEventListener("pointerleave",()=>this.opts.onHover&&this.opts.onHover(null));
+        p.addEventListener("click",ev=>{ev.stopPropagation(); this.opts.onPick&&this.opts.onPick(f);});
+      }
+      this.pathEls.set(f,p); this.gPoly.appendChild(p);
+    });
+    this.draw();
+  }
+  restyle(fn){ this.feats.forEach(f=>{ const st=fn(f); const p=this.pathEls.get(f); if(!p||!st) return;
+    if(st.fill) p.setAttribute("fill",st.fill); if(st.stroke) p.setAttribute("stroke",st.stroke);
+    if(st.sw!=null) p.setAttribute("stroke-width",st.sw); }); }
+  fitBBox(b, padRatio){
+    if(!b) return;
+    const pr = padRatio==null? this.opts.pad : padRatio;
+    const x0=projX(b[0]), x1=projX(b[2]), y0=projY(b[3]), y1=projY(b[1]);
+    const wW=Math.max(1e-6,x1-x0), wH=Math.max(1e-6,y1-y0);
+    const zx=Math.log2(this.w*(1-pr*2)/wW), zy=Math.log2(this.h*(1-pr*2)/wH);
+    this.z=Math.max(this.opts.minZ,Math.min(this.opts.maxZ,Math.min(zx,zy)));
+    this.cx=(x0+x1)/2; this.cy=(y0+y1)/2; this.draw();
+  }
+  setMarkers(list){ this.markers=list||[]; this.draw(); }
+  setRoute(list){ this.route=list||[]; this.draw(); }
+  setTiles(on){ this.showTiles=on; if(!on){ this.gTile.textContent=""; this._tiles.clear(); } this.draw(); }
+  draw(){ if(this._raf) return; this._raf=requestAnimationFrame(()=>{this._raf=null; this._draw();}); }
+  _draw(){
+    const sc=Math.pow(2,this.z), ox=this.w/2-this.cx*sc, oy=this.h/2-this.cy*sc;
+    /* --- 폴리곤 --- */
+    for(const f of this.feats){
+      const p=this.pathEls.get(f); if(!p) continue;
+      const bx0=f.bb[0]*sc+ox, bx1=f.bb[2]*sc+ox, by0=f.bb[1]*sc+oy, by1=f.bb[3]*sc+oy;
+      if(bx1<-40||bx0>this.w+40||by1<-40||by0>this.h+40){ if(p.getAttribute("d")) p.setAttribute("d",""); continue; }
+      let d="";
+      for(const ring of f.rings){
+        let lx=1e9, ly=1e9, started=false, n=ring.length/2, seg="";
+        for(let i=0;i<n;i++){
+          const X=ring[i*2]*sc+ox, Y=ring[i*2+1]*sc+oy;
+          if(!started){ seg="M"+X.toFixed(1)+" "+Y.toFixed(1); lx=X; ly=Y; started=true; continue; }
+          if(i<n-1 && Math.abs(X-lx)+Math.abs(Y-ly)<0.7) continue;
+          seg+="L"+X.toFixed(1)+" "+Y.toFixed(1); lx=X; ly=Y;
+        }
+        if(started) d+=seg+"Z";
+      }
+      p.setAttribute("d",d);
+    }
+    /* --- 타일 --- */
+    if(this.showTiles) this._drawTiles(sc,ox,oy); 
+    /* --- 경로 --- */
+    this.gRoute.textContent="";
+    if(this.route.length>1){
+      let d="";
+      this.route.forEach((m,i)=>{ const X=projX(m.lng)*sc+ox, Y=projY(m.lat)*sc+oy; d+=(i?"L":"M")+X.toFixed(1)+" "+Y.toFixed(1); });
+      this.gRoute.appendChild(el("path",{d,fill:"none",stroke:"#FFFFFF","stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round","opacity":.85}));
+      this.gRoute.appendChild(el("path",{d,fill:"none",stroke:"#3FAE86","stroke-width":3.2,"stroke-linecap":"round","stroke-linejoin":"round","stroke-dasharray":"1 7","stroke-dashoffset":0}));
+      const solid=el("path",{d,fill:"none",stroke:"#63CBB4","stroke-width":3,"stroke-linecap":"round","stroke-linejoin":"round","opacity":.9});
+      this.gRoute.insertBefore(solid,this.gRoute.lastChild);
+    }
+    /* --- 마커 --- */
+    this.gMark.textContent="";
+    this.markers.forEach(m=>{
+      const X=projX(m.lng)*sc+ox, Y=projY(m.lat)*sc+oy;
+      if(X<-60||X>this.w+60||Y<-60||Y>this.h+60) return;
+      const g=el("g",{transform:`translate(${X.toFixed(1)},${Y.toFixed(1)})`});
+      g.style.cursor="pointer";
+      if(m.pin!==false){
+        g.appendChild(el("path",{d:"M0 2 C -1.6 -4, -12 -8, -12 -17 A 12 12 0 1 1 12 -17 C 12 -8, 1.6 -4, 0 2 Z",
+          fill:m.color||"#FF8F6B", stroke:"#fff","stroke-width":2.4,"stroke-linejoin":"round"}));
+        g.appendChild(el("circle",{cx:0,cy:-17,r:7.4,fill:"#fff"}));
+        const t=el("text",{x:0,y:-17,"text-anchor":"middle","dominant-baseline":"central","font-size":9.6,"font-weight":"800",fill:m.color||"#FF8F6B"});
+        t.textContent=m.label!=null?m.label:""; g.appendChild(t);
+      } else {
+        g.appendChild(el("circle",{cx:0,cy:0,r:6,fill:m.color||"#69B4F5",stroke:"#fff","stroke-width":2.2}));
+      }
+      if(m.title){ const ti=el("title"); ti.textContent=m.title; g.appendChild(ti); }
+      if(m.onClick) g.addEventListener("click",ev=>{ev.stopPropagation(); m.onClick(m);});
+      this.gMark.appendChild(g);
+    });
+  }
+  _drawTiles(sc,ox,oy){
+    const Z=Math.max(1,Math.min(18,Math.round(this.z)));
+    const n=Math.pow(2,Z), ts=256/n*sc;
+    const x0=Math.floor((this.cx-this.w/2/sc)/(256/n)), x1=Math.floor((this.cx+this.w/2/sc)/(256/n));
+    const y0=Math.floor((this.cy-this.h/2/sc)/(256/n)), y1=Math.floor((this.cy+this.h/2/sc)/(256/n));
+    const keep=new Set();
+    for(let ty=Math.max(0,y0); ty<=Math.min(n-1,y1); ty++){
+      for(let tx=x0; tx<=x1; tx++){
+        const wx=((tx%n)+n)%n, key=Z+"/"+wx+"/"+ty; keep.add(key);
+        let im=this._tiles.get(key);
+        if(!im){
+          im=el("image",{href:`https://tile.openstreetmap.org/${Z}/${wx}/${ty}.png`, opacity:0});
+          im.setAttributeNS("http://www.w3.org/1999/xlink","href",`https://tile.openstreetmap.org/${Z}/${wx}/${ty}.png`);
+          im.addEventListener("load",()=>im.setAttribute("opacity",1));
+          im.addEventListener("error",()=>im.remove());
+          this._tiles.set(key,im); this.gTile.appendChild(im);
+        }
+        im.setAttribute("x",(tx*(256/n)*sc+ox).toFixed(1)); im.setAttribute("y",(ty*(256/n)*sc+oy).toFixed(1));
+        im.setAttribute("width",(ts+1).toFixed(1)); im.setAttribute("height",(ts+1).toFixed(1));
+      }
+    }
+    for(const [k,v] of this._tiles){ if(!keep.has(k)){ v.remove(); this._tiles.delete(k); } }
+  }
+}
+
+/* ---------- GeoJSON → 내부 형식 ---------- */
+function toFeature(gj){
+  const g=gj.geometry; if(!g) return null;
+  const polys = g.type==="Polygon" ? [g.coordinates] : g.type==="MultiPolygon" ? g.coordinates : null;
+  if(!polys) return null;
+  const rings=[]; let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9, lo0=1e9,la0=1e9,lo1=-1e9,la1=-1e9;
+  let ax=0, ay=0, ac=0;
+  for(const poly of polys) for(const ring of poly){
+    const arr=new Float64Array(ring.length*2);
+    for(let i=0;i<ring.length;i++){
+      const lng=ring[i][0], lat=ring[i][1];
+      const X=projX(lng), Y=projY(lat);
+      arr[i*2]=X; arr[i*2+1]=Y;
+      if(X<x0)x0=X; if(X>x1)x1=X; if(Y<y0)y0=Y; if(Y>y1)y1=Y;
+      if(lng<lo0)lo0=lng; if(lng>lo1)lo1=lng; if(lat<la0)la0=lat; if(lat>la1)la1=lat;
+      ax+=X; ay+=Y; ac++;
+    }
+    rings.push(arr);
+  }
+  return {name:(gj.properties&&(gj.properties.name||gj.properties.NAME))||"", code:(gj.properties&&(gj.properties.code||gj.properties.CODE))||"",
+          rings, bb:[x0,y0,x1,y1], geoBB:[lo0,la0,lo1,la1], cen:{x:ax/ac,y:ay/ac}};
+}
+
+const GEO_URLS = [
+  "https://cdn.jsdelivr.net/gh/southkorea/southkorea-maps@master/kostat/2013/json/skorea_municipalities_geo_simple.json",
+  "https://raw.githubusercontent.com/southkorea/southkorea-maps/master/kostat/2013/json/skorea_municipalities_geo_simple.json",
+  "https://fastly.jsdelivr.net/gh/southkorea/southkorea-maps@master/kostat/2013/json/skorea_municipalities_geo_simple.json"
+];
+let GEO = null, GEO_STATE = "idle", GEO_PROMISE = null;
+function loadGeo(){
+  if(GEO) return Promise.resolve(GEO);
+  if(GEO_PROMISE) return GEO_PROMISE;
+  GEO_PROMISE = _loadGeo();
+  return GEO_PROMISE;
+}
+async function _loadGeo(){
+  if(GEO) return GEO;
+  if(window.__TEST_GEO__){ GEO=window.__TEST_GEO__.map(toFeature).filter(Boolean); GEO_STATE="ok"; return GEO; }
+  GEO_STATE="loading";
+  for(const u of GEO_URLS){
+    try{
+      const r = await fetch(u,{mode:"cors"});
+      if(!r.ok) continue;
+      const j = await r.json();
+      const list = (j.features||[]).map(toFeature).filter(Boolean);
+      if(list.length>50){ GEO=list; GEO_STATE="ok"; return GEO; }
+    }catch(err){ /* 다음 주소 시도 */ }
+  }
+  GEO_STATE="fail"; GEO_PROMISE=null; return null;
+}
+/* 지역 ↔ 경계 매칭 */
+function featuresFor(region){
+  if(!GEO) return [];
+  const sc = SIDO[region.sido].c;
+  let hit = GEO.filter(f => String(f.code).slice(0,2)===sc && region.alias.some(a=>f.name.startsWith(a)));
+  if(!hit.length) hit = GEO.filter(f => region.alias.some(a=>f.name.startsWith(a)));
+  if(!hit.length) hit = GEO.filter(f => String(f.code).slice(0,2)===sc && region.alias.some(a=>f.name.indexOf(a.replace(/(시|군|구)$/,""))>=0));
+  return hit;
+}
+function bboxOf(list){
+  if(!list||!list.length) return null;
+  let a=[1e9,1e9,-1e9,-1e9];
+  list.forEach(f=>{ a[0]=Math.min(a[0],f.geoBB[0]); a[1]=Math.min(a[1],f.geoBB[1]); a[2]=Math.max(a[2],f.geoBB[2]); a[3]=Math.max(a[3],f.geoBB[3]); });
+  return a;
+}
+</script>
+<script>
+/* =======================================================================
+   앱 공통 · 저장 · 1단계(마켓)
+   ======================================================================= */
+const $  = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const KEY = "korea-trip-market-v1";
+const pad2 = n => String(n).padStart(2,"0");
+const fmtMin = m => { const v=((Math.round(m)%1440)+1440)%1440; return pad2(Math.floor(v/60))+":"+pad2(v%60); };
+const toMin  = t => { if(!t) return null; const [h,m]=t.split(":").map(Number); return h*60+(m||0); };
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const won = n => (Number(n)||0).toLocaleString("ko-KR")+"원";
+const stars = n => "★".repeat(n)+"☆".repeat(5-n);
+const uid = ()=> "e"+Math.random().toString(36).slice(2,9);
+
+function toast(msg){
+  const t=$("#toast"); $(".t",t).textContent=msg; t.classList.add("on");
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2100);
+}
+function openModal(html){ $("#modalBox").innerHTML='<button class="x" onclick="closeModal()">✕</button>'+html; $("#modal").classList.add("on"); }
+function closeModal(){ $("#modal").classList.remove("on"); }
+$("#modal").addEventListener("click",e=>{ if(e.target.classList.contains("veil")) closeModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+
+/* ---------------- 상태 ---------------- */
+const DEF = ()=>({
+  v:1, picked:null, likes:[], step:1,
+  trip:{depDate:"2026-10-17",depTime:"08:00",retDate:"2026-10-18",retTime:"18:00",wake:"07:30",sleep:"23:00",
+        go:{from:"",mode:"KTX·SRT",line:"",dep:"",arr:"",cost:""},
+        back:{to:"",mode:"KTX·SRT",line:"",dep:"",arr:"",cost:""},
+        stay:{name:"",cost:""}},
+  events:[], answers:{}, savedAt:null
+});
+let S = DEF();
+let openEvt = null, selEvt = null;
+
+let saveTimer=null;
+function save(now){
+  clearTimeout(saveTimer);
+  const go=()=>{
+    S.savedAt=Date.now();
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); $("#saveDot").innerHTML="<b>✓ 임시저장됨</b> "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"}); }
+    catch(e){ $("#saveDot").textContent="⚠ 저장 공간 부족"; }
+  };
+  if(now) go(); else saveTimer=setTimeout(go,700);
+}
+function load(){
+  try{ const raw=localStorage.getItem(KEY); if(!raw) return false;
+    const o=JSON.parse(raw); if(!o||o.v!==1) return false;
+    S=Object.assign(DEF(),o); S.trip=Object.assign(DEF().trip,o.trip||{});
+    S.trip.go=Object.assign(DEF().trip.go,(o.trip||{}).go||{});
+    S.trip.back=Object.assign(DEF().trip.back,(o.trip||{}).back||{});
+    S.trip.stay=Object.assign(DEF().trip.stay,(o.trip||{}).stay||{});
+    return true;
+  }catch(e){ return false; }
+}
+const region = ()=> REGIONS.find(r=>r.id===S.picked) || null;
+
+/* ---------------- 단계 이동 ---------------- */
+const STEPS=[{n:1,t:"지역 고르기",e:"🛒"},{n:2,t:"여행 기본정보",e:"🧾"},{n:3,t:"일정 만들기",e:"🗓️"},{n:4,t:"지리 탐구",e:"🔎"},{n:5,t:"제출하기",e:"✅"}];
+function stepOK(n){
+  if(n<=1) return true;
+  if(!S.picked) return false;
+  if(n<=2) return true;
+  if(!S.trip.depDate||!S.trip.retDate) return false;
+  return true;
+}
+function renderSteps(){
+  $("#steps").innerHTML = STEPS.map((s,i)=>{
+    const cls = S.step===s.n?"active": (S.step>s.n?"done":(stepOK(s.n)?"":"locked"));
+    return (i?'<span class="sep"></span>':'')+
+      `<button class="step ${cls}" data-step="${s.n}"><span class="n">${s.n}</span>${s.e} ${s.t}</button>`;
+  }).join("");
+}
+function goStep(n){
+  if(!stepOK(n)){ toast(n>=2?"먼저 여행할 지역을 결제해주세요 🛒":"이전 단계를 먼저 완료해주세요"); return; }
+  S.step=n; $$(".screen").forEach(x=>x.classList.remove("on")); $("#s"+n).classList.add("on");
+  renderSteps(); window.scrollTo({top:0,behavior:"smooth"});
+  if(n===2) renderStep2();
+  if(n===3) renderStep3();
+  if(n===4) renderStep4();
+  if(n===5) renderStep5();
+  save();
+}
+document.addEventListener("click",e=>{
+  const st=e.target.closest("[data-step]"); if(st){ goStep(+st.dataset.step); return; }
+  const g=e.target.closest("[data-go]"); if(g){ goStep(+g.dataset.go); }
+});
+
+/* =======================================================================
+   1단계 : 마켓
+   ======================================================================= */
+let map1=null, tab="all";
+function initFilters(){
+  const sel=$("#fSido");
+  Object.keys(SIDO).forEach(k=> sel.insertAdjacentHTML("beforeend",`<option value="${k}">${SIDO[k].s}</option>`));
+}
+function filtered(){
+  const q=$("#q").value.trim().toLowerCase(), sd=$("#fSido").value, se=$("#fSeason").value, df=$("#fDiff").value, so=$("#fSort").value;
+  let list=REGIONS.filter(r=>{
+    if(tab==="like" && !S.likes.includes(r.id)) return false;
+    if(sd && r.sido!==sd) return false;
+    if(se && !r.seasons.includes(se)) return false;
+    if(df && r.diff!==+df) return false;
+    if(q){ const hay=(r.gu+r.title+r.tags.join("")+r.blurb+SIDO[r.sido].s+r.pois.map(p=>p.name).join("")).toLowerCase(); if(!hay.includes(q)) return false; }
+    return true;
+  });
+  const ord=Object.keys(SIDO);
+  if(so==="sido") list.sort((a,b)=> ord.indexOf(a.sido)-ord.indexOf(b.sido) || a.gu.localeCompare(b.gu,"ko"));
+  else if(so==="easy") list.sort((a,b)=> a.diff-b.diff || a.gu.localeCompare(b.gu,"ko"));
+  else if(so==="hard") list.sort((a,b)=> b.diff-a.diff || a.gu.localeCompare(b.gu,"ko"));
+  else list.sort((a,b)=> a.gu.localeCompare(b.gu,"ko"));
+  return list;
+}
+function cardHTML(r){
+  const liked=S.likes.includes(r.id), sel=S.picked===r.id;
+  return `<article class="pcard ${sel?"sel":""}" data-id="${r.id}">
+    <div class="pthumb" style="background:linear-gradient(150deg,${SIDO[r.sido].col},#fff)">
+      <span class="sido">${SIDO[r.sido].s} · ${r.gu}</span>
+      <button class="heart ${liked?"on":""}" data-like="${r.id}" title="찜하기">${liked?"💖":"🤍"}</button>
+      <span>${r.emoji}</span>
+    </div>
+    <div class="pbody">
+      <div class="pname">${esc(r.title)}</div>
+      <div class="pregion">📍 ${esc(r.sido)} ${esc(r.gu)}</div>
+      <div class="ptags">${r.tags.map(t=>`<span class="ptag">${esc(t)}</span>`).join("")}</div>
+      <div class="pblurb">${esc(r.blurb)}</div>
+      <div class="pmeta">
+        <div class="r"><span class="k">📅 추천 시기</span><span>${esc(r.seasonText)}</span></div>
+        <div class="r"><span class="k">🚌 이동 난이도</span><span class="stars" style="color:#FF8F6B">${stars(r.diff)}</span></div>
+      </div>
+    </div></article>`;
+}
+function renderGrid(){
+  const list=filtered();
+  $("#grid").innerHTML=list.map(cardHTML).join("");
+  $("#grid").style.display=list.length?"":"none";
+  $("#empty").style.display=list.length?"none":"";
+  $("#cnt").textContent=`${list.length}개 상품`;
+  $("#likeN").textContent=S.likes.length;
+  renderCart(); paintMap1();
+}
+function renderCart(){
+  const r=region();
+  $("#cartBody").innerHTML = r
+    ? `<div class="cartitem">
+         <div class="em" style="background:${SIDO[r.sido].col}">${r.emoji}</div>
+         <div class="grow"><div style="font-weight:900;font-size:14.5px">${esc(r.title)}</div>
+         <div class="tiny muted">${esc(r.sido)} ${esc(r.gu)} · 이동 난이도 <span style="color:#FF8F6B">${stars(r.diff)}</span></div></div>
+         <button class="btn xs ghost" id="rmCart">비우기</button>
+       </div>`
+    : `<div class="cartempty">아직 담은 지역이 없어요 🛒<br><span class="tiny">카드를 눌러 담아보세요</span></div>`;
+  $("#btnCheckout").disabled = !r;
+  const lb=$("#likeBar");
+  if(S.likes.length){
+    lb.style.display="";
+    lb.innerHTML='<span class="tiny muted" style="width:100%;font-weight:800">💖 찜한 지역</span>'+
+      S.likes.map(id=>{const x=REGIONS.find(v=>v.id===id); return x?`<span class="likepill" data-id="${id}">${x.emoji} ${esc(x.gu)}</span>`:""}).join("");
+  } else lb.style.display="none";
+  if($("#rmCart")) $("#rmCart").onclick=()=>{ S.picked=null; renderGrid(); renderSteps(); save(); };
+}
+/* --- 지도 1 --- */
+function paintMap1(){
+  if(!map1||!GEO) return;
+  const pickIds=new Set(REGIONS.map(r=>r.id));
+  const shown=new Set(filtered().map(r=>r.id));
+  map1.restyle(f=>{
+    if(!f.region) return {fill:"#E4EDF2",stroke:"#FFFFFF",sw:0.7};
+    if(S.picked===f.region.id) return {fill:"#FF8F6B",stroke:"#FFFFFF",sw:1.6};
+    if(shown.has(f.region.id)) return {fill:"#FFC6AC",stroke:"#FFFFFF",sw:0.9};
+    return {fill:"#EBDDD3",stroke:"#FFFFFF",sw:0.7};
+  });
+}
+async function initMap1(){
+  map1=new MiniMap($("#mapWrap1"),{minZ:5,maxZ:12,
+    onHover:f=>{ if(!f) return; const r=f.region;
+      $("#mapInfo1").innerHTML = r
+        ? `<b>${esc(r.sido)} ${esc(r.gu)}</b> — ${esc(r.title)} ${r.emoji}`
+        : `<b>${esc(f.name)}</b> <span class="muted tiny">· 이번 마켓에는 없는 지역이에요</span>`;
+    },
+    onPick:f=>{ if(f.region){ pick(f.region.id,true); } else toast("이번 마켓에 없는 지역이에요 🙂"); }
+  });
+  const geo=await loadGeo();
+  if(!geo){ $("#mapStat1").innerHTML="⚠️ 행정구역 경계 데이터를 불러오지 못했어요.<br><span class='tiny'>인터넷 연결을 확인한 뒤 새로고침해 주세요.<br>지도 없이도 계획은 계속 만들 수 있어요.</span>"; return; }
+  REGIONS.forEach(r=> featuresFor(r).forEach(f=> f.region=r));
+  geo.forEach(f=>{ f.pick=true; f.fill="#E4EDF2"; f.stroke="#FFFFFF"; f.sw=0.7; });
+  map1.setFeatures(geo);
+  map1.fitBBox([125.6,33.0,131.9,38.65],0.02);
+  map1._home=[125.6,33.0,131.9,38.65];
+  $("#mapStat1").style.display="none";
+  paintMap1();
+}
+$$("[data-z]").forEach(b=> b.onclick=()=>{ if(!map1) return;
+  const a=b.dataset.z; if(a==="in") map1.zoomBy(0.7); else if(a==="out") map1.zoomBy(-0.7); else map1.fitBBox(map1._home||[125.6,33.0,131.9,38.65],0.02); });
+
+/* --- 상호작용 --- */
+function pick(id,fromMap){
+  const r=REGIONS.find(x=>x.id===id); if(!r) return;
+  S.picked = (S.picked===id && !fromMap) ? null : id;
+  renderGrid(); renderSteps(); save();
+  if(S.picked){
+    const f=featuresFor(r); const bb=bboxOf(f);
+    if(map1&&bb) map1.fitBBox([bb[0]-0.7,bb[1]-0.5,bb[2]+0.7,bb[3]+0.5],0.06);
+    $("#mapInfo1").innerHTML=`🛒 <b>${esc(r.sido)} ${esc(r.gu)}</b> 을(를) 장바구니에 담았어요!`;
+    const card=$(`.pcard[data-id="${CSS.escape(id)}"]`);
+    if(card&&fromMap) card.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+$("#grid").addEventListener("click",e=>{
+  const h=e.target.closest("[data-like]");
+  if(h){ e.stopPropagation(); const id=h.dataset.like;
+    const i=S.likes.indexOf(id); if(i<0){S.likes.push(id); toast("💖 찜 목록에 담았어요");} else S.likes.splice(i,1);
+    renderGrid(); save(); return; }
+  const c=e.target.closest(".pcard"); if(!c) return;
+  const r=REGIONS.find(x=>x.id===c.dataset.id); if(!r) return;
+  showDetail(r);
+});
+$("#likeBar").addEventListener("click",e=>{ const p=e.target.closest("[data-id]"); if(p){ const r=REGIONS.find(x=>x.id===p.dataset.id); if(r) showDetail(r);} });
+
+function showDetail(r){
+  const liked=S.likes.includes(r.id);
+  openModal(`
+    <div class="pthumb" style="height:120px;font-size:56px;border-radius:23px 23px 0 0;background:linear-gradient(150deg,${SIDO[r.sido].col},#fff)">
+      <span class="sido">${SIDO[r.sido].s} · ${r.gu}</span><span>${r.emoji}</span></div>
+    <div style="padding:18px 22px 22px">
+      <div style="font-size:20px;font-weight:900;letter-spacing:-.5px">${esc(r.title)}</div>
+      <div class="muted tiny" style="margin-bottom:9px">📍 ${esc(r.sido)} ${esc(r.gu)}</div>
+      <p style="font-size:13.5px;color:#6B5A53;margin:0 0 12px">${esc(r.blurb)}</p>
+      <div class="ptags" style="margin-bottom:12px">${r.tags.map(t=>`<span class="ptag">${esc(t)}</span>`).join("")}</div>
+      <div class="receipt" style="padding:0;margin-bottom:14px">
+        <div class="rrow"><span class="k">📅 추천 여행 시기</span><span class="v">${esc(r.seasonText)}</span></div>
+        <div class="rrow"><span class="k">🚌 이동 난이도</span><span class="v"><span style="color:#FF8F6B">${stars(r.diff)}</span> ${esc(r.diffNote)}</span></div>
+      </div>
+      <div style="font-weight:800;font-size:13.5px;margin-bottom:6px">🔖 이 지역의 대표 장소</div>
+      <div class="ptags" style="margin-bottom:16px">${r.pois.map(p=>`<span class="ptag" style="background:#FFF3D4;color:#B07C00">${esc(p.name)}</span>`).join("")}</div>
+      <div class="row">
+        <button class="btn ghost" id="mLike">${liked?"💖 찜 해제":"🤍 찜하기"}</button>
+        <button class="btn primary grow" id="mPick">${S.picked===r.id?"✅ 담긴 지역이에요":"🛒 장바구니에 담기"}</button>
+      </div>
+    </div>`);
+  $("#mLike").onclick=()=>{ const i=S.likes.indexOf(r.id); if(i<0)S.likes.push(r.id); else S.likes.splice(i,1); renderGrid(); save(); showDetail(r); };
+  $("#mPick").onclick=()=>{ S.picked=r.id; closeModal(); renderGrid(); renderSteps(); save(); toast("🛒 장바구니에 담았어요!");
+    const f=featuresFor(r), bb=bboxOf(f); if(map1&&bb) map1.fitBBox([bb[0]-0.7,bb[1]-0.5,bb[2]+0.7,bb[3]+0.5],0.06); };
+}
+
+/* --- 결제 --- */
+$("#btnCheckout").onclick=()=>{
+  const r=region(); if(!r) return;
+  openModal(`<div class="receipt">
+    <div class="rtop"><div class="big">${r.emoji}</div>
+      <div style="font-size:18px;font-weight:900">여행지 결제 확인서</div>
+      <div class="tiny muted">KOREA TRAVEL MARKET · RECEIPT</div></div>
+    <div class="rrow"><span class="k">상품명</span><span class="v">${esc(r.title)}</span></div>
+    <div class="rrow"><span class="k">여행 지역</span><span class="v">${esc(r.sido)} ${esc(r.gu)}</span></div>
+    <div class="rrow"><span class="k">추천 시기</span><span class="v">${esc(r.seasonText)}</span></div>
+    <div class="rrow"><span class="k">이동 난이도</span><span class="v" style="color:#FF8F6B">${stars(r.diff)}</span></div>
+    <div class="rrow"><span class="k">주요 키워드</span><span class="v">${esc(r.tags.slice(0,3).join(" "))}</span></div>
+    <div class="rrow" style="border:none"><span class="k">결제 금액</span><span class="v" style="color:#C55A34;font-weight:900">0원 (수업용 🎓)</span></div>
+    <div style="text-align:center;margin:16px 0 4px;font-size:13px;color:#8E7C74">이 지역으로 1박 2일 여행계획을 만들까요?</div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn ghost grow" onclick="closeModal()">다시 고를래요</button>
+      <button class="btn primary grow" id="okPay">💳 결제하기</button>
+    </div></div>`);
+  $("#okPay").onclick=()=>{ closeModal(); toast("🎉 결제 완료! 이제 일정을 만들어봐요"); goStep(2); };
+};
+
+/* 필터 이벤트 */
+["q","fSido","fSeason","fDiff","fSort"].forEach(id=> $("#"+id).addEventListener("input",renderGrid));
+$$(".tab").forEach(t=> t.onclick=()=>{ $$(".tab").forEach(x=>x.classList.remove("on")); t.classList.add("on"); tab=t.dataset.tab; renderGrid(); });
+</script>
+<script>
+/* =======================================================================
+   2단계 : 여행 기본정보
+   ======================================================================= */
+const F2 = [["depDate","depDate"],["depTime","depTime"],["retDate","retDate"],["retTime","retTime"],["wakeTime","wake"],["sleepTime","sleep"]];
+const F2GO = [["goFrom","from"],["goMode","mode"],["goLine","line"],["goDep","dep"],["goArr","arr"],["goCost","cost"]];
+const F2BK = [["backTo","to"],["backMode","mode"],["backLine","line"],["backDep","dep"],["backArr","arr"],["backCost","cost"]];
+
+function pickedBar(r){
+  return `<div class="em">${r.emoji}</div>
+    <div class="grow"><div style="font-weight:900;font-size:17px">${esc(r.title)}</div>
+      <div class="tiny muted">📍 ${esc(r.sido)} ${esc(r.gu)} · 추천 시기 ${esc(r.seasonText)} · 이동 난이도 <span style="color:#FF8F6B">${stars(r.diff)}</span></div></div>
+    <button class="btn xs ghost" data-go="1">지역 바꾸기</button>`;
+}
+function renderStep2(){
+  const r=region(); if(!r) return;
+  $("#picked2").innerHTML=pickedBar(r);
+  F2.forEach(([id,k])=> $("#"+id).value = S.trip[k]||"");
+  F2GO.forEach(([id,k])=> $("#"+id).value = S.trip.go[k]||"");
+  F2BK.forEach(([id,k])=> $("#"+id).value = S.trip.back[k]||"");
+  $("#stayName").value=S.trip.stay.name||""; $("#stayCost").value=S.trip.stay.cost||"";
+  if(!S.trip.go.from && !S.trip.back.to){ /* 첫 방문 안내 */ }
+  checkDates();
+}
+function bindStep2(){
+  F2.forEach(([id,k])=> $("#"+id).addEventListener("input",()=>{ S.trip[k]=$("#"+id).value; checkDates(); save(); }));
+  F2GO.forEach(([id,k])=> $("#"+id).addEventListener("input",()=>{ S.trip.go[k]=$("#"+id).value; save(); }));
+  F2BK.forEach(([id,k])=> $("#"+id).addEventListener("input",()=>{ S.trip.back[k]=$("#"+id).value; save(); }));
+  $("#stayName").addEventListener("input",()=>{S.trip.stay.name=$("#stayName").value; save();});
+  $("#stayCost").addEventListener("input",()=>{S.trip.stay.cost=$("#stayCost").value; save();});
+  $$(".timepreset").forEach(box=> box.addEventListener("click",e=>{
+    const b=e.target.closest("[data-v]"); if(!b) return; e.preventDefault();
+    const id=box.dataset.for; let v=b.dataset.v; if(v==="24:00") v="00:00";
+    $("#"+id).value=v; $("#"+id).dispatchEvent(new Event("input",{bubbles:true}));
+  }));
+  $("#toStep3").onclick=()=>{ if(!checkDates(true)) return; goStep(3); };
+}
+function dayDiff(a,b){ return Math.round((new Date(b+"T00:00")-new Date(a+"T00:00"))/86400000); }
+function checkDates(strict){
+  const t=S.trip, m=$("#dateMsg");
+  if(!t.depDate||!t.retDate){ m.innerHTML="📅 출발일과 귀가일을 정해주세요."; return false; }
+  const lo="2026-09-01", hi="2027-02-28";
+  if(t.depDate<lo||t.depDate>hi||t.retDate<lo||t.retDate>hi){ m.innerHTML="⚠️ <b style='color:#E5793F'>2026년 9월 1일 ~ 2027년 2월 28일</b> 사이로 정해주세요."; if(strict) toast("여행 가능 기간을 벗어났어요"); return false; }
+  const d=dayDiff(t.depDate,t.retDate);
+  if(d!==1){ m.innerHTML=`⚠️ <b style='color:#E5793F'>1박 2일</b> 일정이어야 해요. 지금은 ${d<0?"귀가일이 출발일보다 빠릅니다":d+"박 "+(d+1)+"일"} 입니다.`; if(strict) toast("귀가일은 출발 다음 날이어야 해요"); return false; }
+  const dep=toMin(t.depTime), ret=toMin(t.retTime), wake=toMin(t.wake); let sleep=toMin(t.sleep);
+  const sleepAbs = sleep<300 ? 1440+sleep : sleep;
+  if(sleepAbs<=dep+60){ m.innerHTML="⚠️ 취침 시각이 출발 시각과 너무 가까워요. 시간을 다시 확인해 주세요."; if(strict) toast("취침 시각을 확인해 주세요"); return false; }
+  if(1440+wake <= sleepAbs){ m.innerHTML="⚠️ 기상 시각이 취침 시각보다 빠릅니다. 다시 확인해 주세요."; if(strict) toast("기상·취침 시각을 확인해 주세요"); return false; }
+  if(1440+ret <= 1440+wake){ m.innerHTML="⚠️ 귀가 시각이 기상 시각보다 빨라요."; if(strict) toast("귀가 시각을 확인해 주세요"); return false; }
+  const wd=["일","월","화","수","목","금","토"];
+  const d1=new Date(t.depDate+"T00:00"), d2=new Date(t.retDate+"T00:00");
+  const hrs=((1440+ret)-dep)/60;
+  m.innerHTML=`✅ <b>${d1.getMonth()+1}월 ${d1.getDate()}일(${wd[d1.getDay()]}) ${t.depTime}</b> 출발 → <b>${d2.getMonth()+1}월 ${d2.getDate()}일(${wd[d2.getDay()]}) ${t.retTime}</b> 귀가 · 총 <b>${hrs.toFixed(1)}시간</b>의 1박 2일 여행!`;
+  return true;
+}
+function tripBounds(){
+  const t=S.trip, dep=toMin(t.depTime)||0, ret=toMin(t.retTime)||0, wake=toMin(t.wake)||0;
+  let sleep=toMin(t.sleep)||0; let sleepAbs = sleep<300 ? 1440+sleep : sleep;
+  const wakeAbs=1440+wake, retAbs=1440+ret;
+  if(sleepAbs>=wakeAbs) sleepAbs=wakeAbs-60;
+  return {dep, sleepAbs, wakeAbs, retAbs:Math.max(retAbs,wakeAbs+60)};
+}
+
+/* =======================================================================
+   3단계 : 일정 만들기
+   ======================================================================= */
+let map2=null, pinMode=null, geoTimer=null;
+const HPX=56;
+
+function renderStep3(){
+  const r=region(); if(!r) return;
+  $("#picked3").innerHTML=pickedBar(r);
+  $("#regionMapTitle").textContent=`${r.sido} ${r.gu} 지도`;
+  renderTT(); ensureMap2(); refreshMapData(); renderCost();
+}
+function evtsOf(day){
+  const b=tripBounds();
+  return S.events.filter(e=> day===1 ? e.s < b.wakeAbs : e.s >= b.wakeAbs).sort((a,c)=>a.s-c.s);
+}
+function allEvts(){ return S.events.slice().sort((a,b)=>a.s-b.s); }
+function transportBlocks(){
+  const t=S.trip, out=[];
+  const gd=toMin(t.go.dep), ga=toMin(t.go.arr);
+  if(gd!=null&&ga!=null){ let s=gd,e=ga; if(e<=s) e+=1440; out.push({fixed:true,day:1,s,e,name:`🚀 ${t.go.mode} 이동`,sub:t.go.line||t.go.from,kind:"이동"}); }
+  const bd=toMin(t.back.dep), ba=toMin(t.back.arr);
+  if(bd!=null&&ba!=null){ let s=1440+bd,e=1440+ba; if(e<=s) e+=1440; out.push({fixed:true,day:2,s,e,name:`🏡 ${t.back.mode} 이동`,sub:t.back.line||t.back.to,kind:"이동"}); }
+  return out;
+}
+function ttGrid(day){
+  const b=tripBounds();
+  const st = day===1 ? Math.floor(b.dep/60)*60 : Math.floor(b.wakeAbs/60)*60;
+  const en = day===1 ? Math.ceil(b.sleepAbs/60)*60 : Math.ceil(b.retAbs/60)*60;
+  return {st, en:Math.max(en,st+120)};
+}
+function renderTT(){
+  const t=S.trip, wd=["일","월","화","수","목","금","토"];
+  const d1=new Date(t.depDate+"T00:00"), d2=new Date(t.retDate+"T00:00");
+  const tb=transportBlocks();
+  let html="";
+  [1,2].forEach(day=>{
+    const g=ttGrid(day), dd=day===1?d1:d2;
+    const rows=(g.en-g.st)/60;
+    let hours="", slots="";
+    for(let i=0;i<rows;i++){
+      const hv=((g.st/60+i)%24+24)%24;
+      hours+=`<div class="hr">${pad2(hv)}시</div>`;
+      slots+=`<div class="slot hh" data-day="${day}" data-t="${g.st+i*60}"></div><div class="slot" data-day="${day}" data-t="${g.st+i*60+30}"></div>`;
+    }
+    const evs=evtsOf(day).concat(tb.filter(x=>x.day===day));
+    let blocks="";
+    evs.forEach((e)=>{
+      const idx = e.fixed? null : allEvts().indexOf(e)+1;
+      const km=KINDMAP[e.kind]||KINDMAP["관광"];
+      const top=(e.s-g.st)/60*HPX, h=Math.max(26,(e.e-e.s)/60*HPX-3);
+      if(e.s>=g.en||e.e<=g.st) return;
+      blocks+=`<div class="evt ${!e.fixed&&selEvt===e.id?"sel":""}" style="top:${top}px;height:${h}px;background:${km.bg};border-color:${km.c};color:${km.c==="#FFC93C"?"#8A6A00":km.c}"
+        ${e.fixed?"":`data-evt="${e.id}"`} title="${esc(e.name)}">
+        <b>${e.fixed?"":`<span class="num" style="color:${km.c}">${idx}</span>`}${esc(e.name||"(장소 미정)")}</b>
+        <span class="t">${fmtMin(e.s)}–${fmtMin(e.e)}${e.sub?" · "+esc(e.sub):""}</span></div>`;
+    });
+    const total=evtsOf(day).length;
+    html+=`<div class="dayhead ${day===2?"d2":""}">
+        <span>${day===1?"1️⃣":"2️⃣"}</span><span>${day}일차 · ${dd.getMonth()+1}월 ${dd.getDate()}일(${wd[dd.getDay()]})</span>
+        <span class="badge">${day===1?`출발 ${t.depTime} → 취침 ${t.sleep}`:`기상 ${t.wake} → 귀가 ${t.retTime}`}</span>
+        <span class="grow"></span><span class="badge">일정 ${total}개</span></div>
+      <div class="tt"><div class="hours">${hours}</div><div class="lane" data-day="${day}" data-st="${g.st}">${slots}${blocks}</div></div>
+      <div class="itemlist" data-list="${day}">${evtsOf(day).map(e=>evtCard(e)).join("")||`<div class="card center tiny muted" style="padding:18px">시간표의 빈 칸을 클릭해 ${day}일차 일정을 추가해보세요 ✨</div>`}</div>
+      <div style="height:18px"></div>`;
+  });
+  $("#ttArea").innerHTML=html;
+  bindTT();
+}
+function evtCard(e){
+  const idx=allEvts().indexOf(e)+1, km=KINDMAP[e.kind]||KINDMAP["관광"], r=region();
+  const open = openEvt===e.id;
+  return `<div class="ecard ${open?"open":""} ${selEvt===e.id?"sel":""}" data-card="${e.id}">
+    <div class="ehead" data-toggle="${e.id}">
+      <span class="no" style="background:${km.c}">${idx}</span>
+      <span class="tt2">${fmtMin(e.s)}–${fmtMin(e.e)}</span>
+      <span class="nm">${km.e} ${esc(e.name||"장소를 입력해주세요")}</span>
+      ${e.lat!=null?'<span class="chip mint">📍</span>':'<span class="chip sun">위치 없음</span>'}
+      <span style="font-size:12px;color:#B9A79E">${open?"▲":"▼"}</span>
+    </div>
+    <div class="ebody">
+      <div class="two" style="gap:10px;margin-top:11px">
+        <label class="fld"><span class="lab">⏰ 시작</span><input type="time" step="600" value="${fmtMin(e.s)}" data-f="s" data-id="${e.id}"></label>
+        <label class="fld"><span class="lab">⏰ 종료</span><input type="time" step="600" value="${fmtMin(e.e)}" data-f="e" data-id="${e.id}"></label>
+      </div>
+      <label class="fld"><span class="lab">📌 장소 이름</span><input value="${esc(e.name)}" placeholder="예: 불국사" data-f="name" data-id="${e.id}"></label>
+      <label class="fld"><span class="lab">🏷️ 일정 종류</span></label>
+      <div class="kindsel" style="margin:-8px 0 12px">${KINDS.map(k=>`<button class="kindbtn ${e.kind===k.k?"on":""}" style="${e.kind===k.k?`background:${k.c};border-color:${k.c}`:""}" data-kind="${k.k}" data-id="${e.id}">${k.e} ${k.k}</button>`).join("")}</div>
+      <label class="fld"><span class="lab">🗺️ 주소 / 장소 검색</span>
+        <div class="geobox"><input class="grow" value="${esc(e.addr||"")}" placeholder="예: 경상북도 경주시 불국로 385" data-f="addr" data-id="${e.id}">
+          <button class="btn sm mint" data-search="${e.id}">🔍 검색</button></div>
+        <div class="geores" data-res="${e.id}" style="display:none"></div>
+        ${e.lat!=null
+          ? `<span class="pinned">📍 지도에 표시됨 (${e.lat.toFixed(4)}, ${e.lng.toFixed(4)}) <button class="btn xs ghost" data-unpin="${e.id}" style="margin-left:5px">해제</button></span>`
+          : `<span class="nopin">아직 지도에 표시되지 않았어요</span> <button class="btn xs ghost" data-pinmode="${e.id}">🖱️ 지도에서 직접 찍기</button>`}
+      </label>
+      <div class="two" style="gap:10px">
+        <label class="fld"><span class="lab">✨ 여기서 꼭 해볼 것</span><textarea placeholder="예: 다보탑과 석가탑을 비교하며 사진 찍기" data-f="todo" data-id="${e.id}">${esc(e.todo||"")}</textarea></label>
+        <label class="fld"><span class="lab">🍜 꼭 먹어볼 것</span><textarea placeholder="예: 황남빵, 경주 쌈밥" data-f="eat" data-id="${e.id}">${esc(e.eat||"")}</textarea></label>
+      </div>
+      <div class="two" style="gap:10px">
+        <label class="fld"><span class="lab">🎟️ 입장료 / 비용 (원)</span><input type="number" min="0" step="100" value="${e.fee||""}" placeholder="예: 6000" data-f="fee" data-id="${e.id}"></label>
+        <label class="fld"><span class="lab">⚠️ 유의사항</span><input value="${esc(e.note||"")}" placeholder="예: 월요일 휴관, 주차 어려움" data-f="note" data-id="${e.id}"></label>
+      </div>
+      <div class="row" style="justify-content:flex-end">
+        <button class="btn xs ghost" data-dup="${e.id}">📄 복제</button>
+        <button class="btn xs ghost" data-del="${e.id}" style="color:#D9534F">🗑 삭제</button>
+      </div>
+    </div></div>`;
+}
+function addEvt(startMin){
+  const b=tripBounds();
+  let s=startMin!=null?startMin:(b.dep+60);
+  let e=s+60;
+  S.events.push({id:uid(),s,e,name:"",kind:"관광",addr:"",lat:null,lng:null,todo:"",eat:"",fee:"",note:""});
+  openEvt=S.events[S.events.length-1].id; selEvt=openEvt;
+  renderTT(); refreshMapData(); renderCost(); save();
+  const c=$(`.ecard[data-card="${openEvt}"]`); if(c) c.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function bindTT(){
+  $$(".slot").forEach(s=> s.onclick=()=> addEvt(+s.dataset.t));
+  $$("[data-evt]").forEach(b=> b.onclick=()=>{ const id=b.dataset.evt; openEvt=id; selEvt=id; renderTT(); refreshMapData();
+    const c=$(`.ecard[data-card="${id}"]`); if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); });
+  $$("[data-toggle]").forEach(b=> b.onclick=()=>{ const id=b.dataset.toggle; openEvt = openEvt===id?null:id; selEvt=id; renderTT(); refreshMapData(); });
+  $$("[data-f]").forEach(inp=> inp.addEventListener("input",()=>{
+    const e=S.events.find(x=>x.id===inp.dataset.id); if(!e) return;
+    const f=inp.dataset.f;
+    if(f==="s"||f==="e"){
+      const b=tripBounds(); const base = e.s>=b.wakeAbs?1440:0;
+      let v=toMin(inp.value)+base;
+      if(base===0 && v<b.dep-120) v+=1440;
+      if(f==="s"){ const dur=e.e-e.s; e.s=v; e.e=v+dur; } else { e.e=Math.max(v,e.s+10); }
+      renderTT(); refreshMapData();
+    } else if(f==="fee"){ e.fee=inp.value; renderCost(); }
+    else { e[f]=inp.value; if(f==="name"){ const h=$(`[data-toggle="${e.id}"] .nm`); if(h) h.textContent=(KINDMAP[e.kind]||KINDS[0]).e+" "+(inp.value||"장소를 입력해주세요"); refreshMapData(); } }
+    save();
+  }));
+  $$("[data-kind]").forEach(b=> b.onclick=()=>{ const e=S.events.find(x=>x.id===b.dataset.id); if(!e) return; e.kind=b.dataset.kind; renderTT(); refreshMapData(); save(); });
+  $$("[data-del]").forEach(b=> b.onclick=()=>{ S.events=S.events.filter(x=>x.id!==b.dataset.del); renderTT(); refreshMapData(); renderCost(); save(); });
+  $$("[data-dup]").forEach(b=> b.onclick=()=>{ const e=S.events.find(x=>x.id===b.dataset.dup); if(!e) return;
+    const c=Object.assign({},e,{id:uid(),s:e.e,e:e.e+(e.e-e.s)}); S.events.push(c); openEvt=c.id; renderTT(); refreshMapData(); renderCost(); save(); });
+  $$("[data-unpin]").forEach(b=> b.onclick=()=>{ const e=S.events.find(x=>x.id===b.dataset.unpin); if(!e) return; e.lat=null; e.lng=null; renderTT(); refreshMapData(); save(); });
+  $$("[data-pinmode]").forEach(b=> b.onclick=()=>{ pinMode=b.dataset.pinmode; toast("🖱️ 지도에서 장소 위치를 클릭해 주세요"); $("#mapInfo2").innerHTML="<b style='color:#C55A34'>🖱️ 지도를 클릭하면 그 지점에 핀이 찍혀요.</b>"; });
+  $$("[data-search]").forEach(b=> b.onclick=()=> doSearch(b.dataset.search));
+  $$("[data-f='addr']").forEach(inp=> inp.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); doSearch(inp.dataset.id);} }));
+  $$("[data-f='addr']").forEach(inp=> inp.addEventListener("focus",()=> suggest(inp.dataset.id)));
+}
+$("#btnAddEvt").onclick=()=>addEvt();
+
+/* ---------- 장소 검색 ---------- */
+function resBox(id){ return $(`[data-res="${id}"]`); }
+function showRes(id,items,note){
+  const box=resBox(id); if(!box) return;
+  if(!items.length && !note){ box.style.display="none"; return; }
+  box.style.display="";
+  box.innerHTML=(note?`<div style="padding:8px 11px;font-size:12px;color:#8E7C74">${note}</div>`:"")+
+    items.map((it,i)=>`<button data-pickres="${id}" data-i="${i}"><span class="rn">${esc(it.name)}</span><span class="ra">${esc(it.addr||"")}</span></button>`).join("");
+  box._items=items;
+  $$("[data-pickres]",box).forEach(b=> b.onclick=()=>{
+    const it=box._items[+b.dataset.i], e=S.events.find(x=>x.id===id); if(!e||!it) return;
+    e.lat=it.lat; e.lng=it.lng; if(!e.name) e.name=it.name; if(it.addr) e.addr=it.addr; else if(!e.addr) e.addr=it.name;
+    openEvt=id; selEvt=id; renderTT(); refreshMapData(); save(); toast("📍 지도에 표시했어요!");
+    if(map2){ const n=allEvts().filter(x=>x.lat!=null).length;
+      if(n>=2) fitPins(); else map2.fitBBox([it.lng-.03,it.lat-.03,it.lng+.03,it.lat+.03],0.2); }
+  });
+}
+function suggest(id){
+  const r=region(); if(!r) return;
+  const e=S.events.find(x=>x.id===id); if(!e||e.lat!=null) return;
+  const q=(e.addr||"").trim();
+  const local=r.pois.filter(p=>!q||p.name.includes(q)).map(p=>({name:p.name,addr:`${r.sido} ${r.gu} · 대표 장소`,lat:p.lat,lng:p.lng}));
+  if(local.length) showRes(id,local.slice(0,8),`💡 <b>${esc(r.gu)}</b>의 대표 장소예요. 원하는 곳이 없으면 주소를 적고 🔍검색을 눌러보세요.`);
+}
+async function doSearch(id){
+  const e=S.events.find(x=>x.id===id), r=region(); if(!e||!r) return;
+  const q=(e.addr||e.name||"").trim();
+  if(!q){ suggest(id); return; }
+  const local=r.pois.filter(p=>p.name.includes(q)||q.includes(p.name)).map(p=>({name:p.name,addr:`${r.sido} ${r.gu} · 대표 장소`,lat:p.lat,lng:p.lng}));
+  showRes(id,local,"🔎 검색 중이에요…");
+  const bb=bboxOf(featuresFor(r)) || [r.center[1]-.4,r.center[0]-.3,r.center[1]+.4,r.center[0]+.3];
+  const base="https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language=ko&q=";
+  const vb=`&viewbox=${bb[0]},${bb[3]},${bb[2]},${bb[1]}`;
+  let list=[];
+  try{
+    let res=await fetch(base+encodeURIComponent(q)+vb+"&bounded=1",{headers:{"Accept":"application/json"}});
+    let j=res.ok? await res.json():[];
+    if(!j.length){ res=await fetch(base+encodeURIComponent(r.gu+" "+q),{headers:{"Accept":"application/json"}}); j=res.ok? await res.json():[]; }
+    list=(j||[]).map(o=>({name:(o.name||o.display_name.split(",")[0]),addr:o.display_name,lat:+o.lat,lng:+o.lon}));
+  }catch(err){ list=[]; }
+  const all=local.concat(list);
+  showRes(id, all, all.length
+    ? "👇 알맞은 곳을 눌러 지도에 표시하세요."
+    : "😅 검색 결과가 없어요. 장소 이름을 더 간단히 적거나, <b>🖱️ 지도에서 직접 찍기</b>를 이용해 보세요.");
+  if(!all.length){ const box=resBox(id); if(box) box.style.display=""; }
+}
+
+/* ---------- 지도 2 ---------- */
+async function ensureMap2(){
+  if(!map2){
+    map2=new MiniMap($("#mapWrap2"),{minZ:7,maxZ:17,tiles:$("#tileToggle").checked,
+      onClick:(p)=>{
+        if(!pinMode) return;
+        const e=S.events.find(x=>x.id===pinMode); if(!e) return;
+        e.lat=p.lat; e.lng=p.lng; if(!e.addr) e.addr=`(지도에서 지정 ${p.lat.toFixed(4)}, ${p.lng.toFixed(4)})`;
+        pinMode=null; openEvt=e.id; renderTT(); refreshMapData(); save(); toast("📍 핀을 찍었어요!");
+      }});
+    $$("[data-z2]").forEach(b=> b.onclick=()=>{ const a=b.dataset.z2;
+      if(a==="in") map2.zoomBy(0.7); else if(a==="out") map2.zoomBy(-0.7);
+      else if(a==="reset") fitRegion(); else fitPins(); });
+    $("#tileToggle").onchange=()=> map2.setTiles($("#tileToggle").checked);
+  }
+  const geo=await loadGeo();
+  const r=region(); if(!r) return;
+  if(!geo){ $("#mapStat2").innerHTML="⚠️ 경계 데이터를 불러오지 못했어요.<br><span class='tiny'>배경지도와 핀은 그대로 사용할 수 있어요.</span>";
+    setTimeout(()=>{$("#mapStat2").style.display="none";},2500);
+    map2.setFeatures([]); map2.fitBBox([r.center[1]-.25,r.center[0]-.2,r.center[1]+.25,r.center[0]+.2],0.05); return; }
+  const mine=featuresFor(r);
+  const bb=bboxOf(mine);
+  const near = bb ? geo.filter(f=> !mine.includes(f) && f.geoBB[0]<bb[2]+0.6 && f.geoBB[2]>bb[0]-0.6 && f.geoBB[1]<bb[3]+0.5 && f.geoBB[3]>bb[1]-0.5) : [];
+  near.forEach(f=>{ f.fill="#EFE7E0"; f.stroke="#FFFFFF"; f.sw=0.7; f.pick=false; });
+  mine.forEach(f=>{ f.fill="rgba(255,143,107,.16)"; f.stroke="#FF8F6B"; f.sw=2.2; f.pick=false; });
+  map2.setFeatures(near.concat(mine));
+  map2._home = bb ? [bb[0],bb[1],bb[2],bb[3]] : [r.center[1]-.25,r.center[0]-.2,r.center[1]+.25,r.center[0]+.2];
+  $("#mapStat2").style.display="none";
+  fitRegion();
+}
+function fitRegion(){ if(map2&&map2._home) map2.fitBBox(map2._home,0.06); }
+function fitPins(){
+  const p=allEvts().filter(e=>e.lat!=null);
+  if(!p.length){ toast("아직 표시된 장소가 없어요"); return; }
+  let b=[1e9,1e9,-1e9,-1e9];
+  p.forEach(e=>{ b[0]=Math.min(b[0],e.lng); b[1]=Math.min(b[1],e.lat); b[2]=Math.max(b[2],e.lng); b[3]=Math.max(b[3],e.lat); });
+  if(b[2]-b[0]<0.01){b[0]-=0.01;b[2]+=0.01;} if(b[3]-b[1]<0.01){b[1]-=0.01;b[3]+=0.01;}
+  map2.fitBBox(b,0.14);
+}
+function refreshMapData(){
+  const pins=allEvts().filter(e=>e.lat!=null);
+  if(map2){
+    map2.setMarkers(pins.map(e=>{
+      const km=KINDMAP[e.kind]||KINDS[0];
+      return {lat:e.lat,lng:e.lng,label:allEvts().indexOf(e)+1,color:selEvt===e.id?"#3FAE86":km.c,
+        title:`${fmtMin(e.s)} ${e.name||""}`, onClick:()=>{ openEvt=e.id; selEvt=e.id; renderTT(); refreshMapData();
+          const c=$(`.ecard[data-card="${e.id}"]`); if(c) c.scrollIntoView({behavior:"smooth",block:"center"}); }};
+    }));
+    map2.setRoute(pins.map(e=>({lat:e.lat,lng:e.lng})));
+  }
+  renderRoute(pins);
+}
+function renderRoute(pins){
+  const box=$("#routeList"); if(!box) return;
+  if(!pins.length){ box.innerHTML='<div class="tiny muted">아직 지도에 표시된 장소가 없어요. 일정 카드에서 주소를 검색해 보세요.</div>'; $("#totalDist").textContent="총 0 km"; $("#mapInfo2").textContent="주소를 검색해 핀을 찍으면 여기에 경로가 그려져요."; return; }
+  let total=0, html="";
+  pins.forEach((e,i)=>{
+    const km=KINDMAP[e.kind]||KINDS[0], n=allEvts().indexOf(e)+1;
+    html+=`<div class="rleg"><span class="dot" style="background:${km.c}">${n}</span>
+      <span class="nm">${esc(e.name||"이름 없는 장소")}</span><span class="tiny muted">${fmtMin(e.s)}</span></div>`;
+    if(i<pins.length-1){
+      const d=haversine(e,pins[i+1]); total+=d;
+      const gap=pins[i+1].s-e.e;
+      html+=`<div class="rgap"><span class="line"></span>↓ 약 <b>${d<1?Math.round(d*1000)+" m":d.toFixed(1)+" km"}</b>${gap>0?` · 이동·여유 ${gap}분`:(gap<0?" · <span style='color:#E5793F'>시간이 겹쳐요!</span>":"")}</div>`;
+    }
+  });
+  box.innerHTML=html;
+  $("#totalDist").textContent=`총 ${total.toFixed(1)} km`;
+  $("#mapInfo2").innerHTML=`📍 <b>${pins.length}곳</b>을 순서대로 이으면 직선거리로 <b>약 ${total.toFixed(1)} km</b>예요.`;
+}
+function renderCost(){
+  const t=S.trip;
+  const go=+t.go.cost||0, back=+t.back.cost||0, stay=+t.stay.cost||0;
+  const fees=S.events.reduce((a,e)=>a+(+e.fee||0),0);
+  const sum=go+back+stay+fees;
+  if($("#costSum")) $("#costSum").textContent=won(sum);
+  if($("#costBreak")) $("#costBreak").textContent=`가는 길 ${won(go)} · 오는 길 ${won(back)} · 숙소 ${won(stay)} · 입장료·체험비 ${won(fees)}`;
+  return {go,back,stay,fees,sum};
+}
+$("#toStep3") && ($("#toStep3").onclick=()=>{ if(!checkDates(true)) return; goStep(3); });
+$("#toStep4").onclick=()=>{ if(!S.events.length){ toast("일정을 최소 1개는 추가해주세요 ✏️"); return; } goStep(4); };
+</script>
+<script>
+/* =======================================================================
+   4단계 : 지리 탐구 질문
+   ======================================================================= */
+function namedEvts(){ return allEvts().filter(e=>e.name&&e.name.trim()); }
+function pickSpot(){
+  const n=namedEvts();
+  return (n.find(e=>e.kind==="관광")||n.find(e=>e.kind==="자연")||n.find(e=>e.kind==="체험")||n[0]||{}).name || "";
+}
+function pickFood(){
+  const n=namedEvts();
+  const withEat=n.find(e=>(e.eat||"").trim());
+  if(withEat) return (withEat.eat||"").split(/[,·\n]/)[0].trim();
+  const meal=n.find(e=>e.kind==="식사"); if(meal) return meal.name;
+  const r=region(); const f=r&&r.pois.find(p=>p.kind==="food"); return f?f.name:"";
+}
+const QDEF = [
+  {id:"q1", n:"1", col:"#FF8F6B", bg:"#FFE6DC", icon:"🏞️",
+   t:r=>`내 일정 속 <b class="hl">${esc(pickSpot()||"○○")}</b> 같은 관광지는, 왜 하필 <b>${esc(r.gu)}</b>의 그 자리에 생겼을까?`,
+   h:"힌트 ▸ 산·강·바다·평야 같은 <b>지형</b>, 기온과 강수량 같은 <b>기후</b>, 옛길·항구·철도 같은 <b>교통로</b>, 왕조·전쟁·종교 같은 <b>역사</b>, 광산·농업·공장 같은 <b>산업</b> 중 무엇이 작용했는지 조사해 보세요.",
+   ph:"예) 이 절은 산 중턱에 있는데, 옛날에는 도시와 떨어진 조용한 곳이 수행에 알맞았고 계곡물을 구하기 쉬웠기 때문이라고 한다. 또한…"},
+  {id:"q2", n:"2", col:"#E5793F", bg:"#FFF0E0", icon:"🍜",
+   t:r=>`<b class="hl">${esc(pickFood()||"이 지역의 음식")}</b> 같은 먹거리가 <b>${esc(r.gu)}</b>에서 유명해진 까닭은 무엇일까?`,
+   h:"힌트 ▸ 재료를 <b>구하기 쉬운 자연환경</b>인가? <b>시장·항구·역</b>이 가까워 사람이 몰렸나? <b>피란민·이주민</b>이 가져온 음식인가? <b>축제와 관광</b>으로 알려진 것인가?",
+   ph:"예) 이 음식의 주재료는 근처 바다에서 많이 잡히는데, 항구에 시장이 서면서 값싸게 먹을 수 있었다고 한다. 여기에…"},
+  {id:"q3", n:"3", col:"#3FAE86", bg:"#DFF6F0", icon:"🌾", pickTags:true,
+   t:r=>`아래 해시태그 중 <b>특산물·먹거리</b>에 해당하는 것을 하나 골라, 왜 <b>${esc(r.gu)}</b>의 특산물이 되었는지 설명해 보자.`,
+   h:"힌트 ▸ <b>기온·강수량·일교차·일조량</b>, <b>토양과 물</b>, <b>지형(산지·평야·갯벌)</b>, <b>바다의 수온과 조류</b>가 작물·수산물의 종류를 결정합니다.",
+   ph:"예) 이 지역은 일교차가 크고 물이 잘 빠지는 비탈진 땅이 많아서…"},
+  {id:"q4", n:"4", col:"#69B4F5", bg:"#E1F0FF", icon:"🚌",
+   t:r=>`이 지역의 이동 난이도는 <b class="hl">${stars(r.diff)}</b> 였다. 실제로 계획을 세워 보니 어땠는지, <b>지형과 교통망</b>으로 설명해 보자.`,
+   h:"힌트 ▸ 산맥이 가로막고 있나요? 철도·고속도로가 지나가나요? 배나 비행기를 타야 하나요? 접근성이 그 지역의 <b>관광·인구·산업</b>에 어떤 영향을 줄까요?",
+   ph:"예) 이곳까지 가려면 태백산맥을 넘어야 해서 예전에는 오래 걸렸지만, 고속철도가 생기면서…"},
+  {id:"q5", n:"5", col:"#B49BF0", bg:"#EFE8FF", icon:"💭",
+   t:r=>`만약 <b>${esc(r.gu)}</b>가 지금과 전혀 다른 위치(예: 내륙 ↔ 해안, 남부 ↔ 북부)에 있었다면, 이 지역의 <b>여행 상품 카드</b>는 어떻게 달라졌을까?`,
+   h:"힌트 ▸ 상품명·해시태그·추천 시기·이동 난이도를 하나씩 바꿔 써 보면서, 위치가 지역의 성격을 얼마나 크게 좌우하는지 확인해 보세요.",
+   ph:"예) 상품명: …  /  해시태그: …  /  추천 시기: …  /  이동 난이도: …  \n그렇게 생각한 이유는…"}
+];
+function renderStep4(){
+  const r=region(); if(!r) return;
+  $("#picked4").innerHTML=pickedBar(r);
+  $("#quizArea").innerHTML=QDEF.map(q=>`
+    <div class="qcard" style="border-color:${q.col}44">
+      <div class="qh"><span class="qn" style="background:${q.bg};color:${q.col}">${q.icon}</span>
+        <div class="qt">${q.t(r)}</div></div>
+      <div class="qhelp">${q.h}</div>
+      ${q.pickTags?`<div class="ptags" style="margin-bottom:9px">${r.tags.concat(r.pois.filter(p=>p.kind==="food").map(p=>"#"+p.name)).map(t=>`<button class="ptag" data-tagpick="${esc(t)}" style="border:none;cursor:pointer">${esc(t)}</button>`).join("")}</div>
+        <label class="fld"><span class="lab">내가 고른 특산물</span><input id="q3pick" value="${esc(S.answers.q3pick||"")}" placeholder="예: 대게"></label>`:""}
+      <textarea data-q="${q.id}" placeholder="${esc(q.ph)}" style="min-height:110px">${esc(S.answers[q.id]||"")}</textarea>
+      <div class="wcount" data-w="${q.id}"></div>
+    </div>`).join("");
+  $$("[data-q]").forEach(t=>{
+    const upd=()=>{ const v=t.value; S.answers[t.dataset.q]=v;
+      $(`[data-w="${t.dataset.q}"]`).textContent=`${v.replace(/\s/g,"").length}자`; save(); };
+    t.addEventListener("input",upd); upd();
+  });
+  if($("#q3pick")) $("#q3pick").addEventListener("input",()=>{ S.answers.q3pick=$("#q3pick").value; save(); });
+  $$("[data-tagpick]").forEach(b=> b.onclick=()=>{ const v=b.dataset.tagpick.replace(/^#/,""); $("#q3pick").value=v; S.answers.q3pick=v; save(); });
+}
+
+/* =======================================================================
+   5단계 : 리포트 · 제출
+   ======================================================================= */
+function progress(){
+  const r=region(), t=S.trip, ev=S.events;
+  const items=[
+    {t:"여행 지역 선택", ok:!!r},
+    {t:"출발·귀가 일시 입력", ok:!!(t.depDate&&t.retDate&&checkDates())},
+    {t:"기상·취침 시각 입력", ok:!!(t.wake&&t.sleep)},
+    {t:"가는 길·오는 길 교통편 입력", ok:!!(t.go.mode&&t.go.dep&&t.go.arr&&t.back.dep&&t.back.arr)},
+    {t:"일정 4개 이상 만들기", ok:ev.length>=4},
+    {t:"모든 일정에 장소 이름 쓰기", ok:ev.length>0&&ev.every(e=>(e.name||"").trim())},
+    {t:"지도에 장소 2곳 이상 표시", ok:ev.filter(e=>e.lat!=null).length>=2},
+    {t:"꼭 해볼 것 / 먹어볼 것 채우기", ok:ev.length>0&&ev.some(e=>(e.todo||"").trim())&&ev.some(e=>(e.eat||"").trim())},
+    {t:"입장료·유의사항 조사", ok:ev.some(e=>String(e.fee||"").trim()||String(e.note||"").trim())},
+    {t:"탐구 질문 5개 모두 답하기", ok:QDEF.every(q=>(S.answers[q.id]||"").replace(/\s/g,"").length>=20)}
+  ];
+  return {items, pct:Math.round(items.filter(i=>i.ok).length/items.length*100)};
+}
+function renderStep5(){
+  const r=region(); if(!r) return;
+  const p=progress();
+  $("#progPct").textContent=p.pct+"%"; $("#progBar").style.width=p.pct+"%";
+  $("#checkList").innerHTML=p.items.map(i=>`<div class="${i.ok?"":"no"}"><span class="ic">${i.ok?"✅":"⬜"}</span>${i.t}</div>`).join("");
+  buildReport();
+}
+function metaBox(){
+  if($("#metaBox")) return;
+  $("#s5 .wrap").insertAdjacentHTML("afterbegin",`
+    <div class="card noprint" id="metaBox" style="padding:16px 20px;margin-bottom:16px">
+      <div class="row" style="margin-bottom:9px"><b style="font-size:15px">🎒 여행자 정보</b><span class="tiny muted">리포트 맨 위에 표시돼요</span></div>
+      <div class="three">
+        <label class="fld" style="margin:0"><span class="lab">학교</span><input id="mSchool" placeholder="예: ○○고등학교"></label>
+        <label class="fld" style="margin:0"><span class="lab">학년·반·번호</span><input id="mClass" placeholder="예: 3학년 4반 12번"></label>
+        <label class="fld" style="margin:0"><span class="lab">이름</span><input id="mName" placeholder="예: 홍길동"></label>
+      </div>
+    </div>`);
+  S.meta=S.meta||{};
+  ["School","Class","Name"].forEach(k=>{
+    const i=$("#m"+k); i.value=S.meta[k.toLowerCase()]||"";
+    i.addEventListener("input",()=>{ S.meta[k.toLowerCase()]=i.value; buildReport(); save(); });
+  });
+}
+/* 리포트에 넣을 지도 이미지를 화면 밖에서 새로 그린다 */
+function reportMapSVG(r,pins){
+  try{
+    const W=920,H=540;
+    const box=document.createElement("div");
+    box.style.cssText=`position:absolute;left:-99999px;top:0;width:${W}px;height:${H}px`;
+    document.body.appendChild(box);
+    const m=new MiniMap(box,{minZ:6,maxZ:17,tiles:false});
+    m.w=W; m.h=H; m.svg.setAttribute("width",W); m.svg.setAttribute("height",H); m.svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    const mine=featuresFor(r), bb=bboxOf(mine);
+    const near = (GEO&&bb) ? GEO.filter(f=> !mine.includes(f) && f.geoBB[0]<bb[2]+0.5 && f.geoBB[2]>bb[0]-0.5 && f.geoBB[1]<bb[3]+0.4 && f.geoBB[3]>bb[1]-0.4) : [];
+    near.forEach(f=>{ f.fill="#F1EAE4"; f.stroke="#FFFFFF"; f.sw=0.8; });
+    mine.forEach(f=>{ f.fill="#FFF1EA"; f.stroke="#FF8F6B"; f.sw=2.2; });
+    m.setFeatures(near.concat(mine));
+    m.setMarkers(pins.map(e=>({lat:e.lat,lng:e.lng,label:allEvts().indexOf(e)+1,color:(KINDMAP[e.kind]||KINDS[0]).c})));
+    m.setRoute(pins.map(e=>({lat:e.lat,lng:e.lng})));
+    let fit=bb;
+    if(pins.length){
+      let a=[1e9,1e9,-1e9,-1e9];
+      pins.forEach(e=>{ a[0]=Math.min(a[0],e.lng); a[1]=Math.min(a[1],e.lat); a[2]=Math.max(a[2],e.lng); a[3]=Math.max(a[3],e.lat); });
+      /* 핀이 잘 보이도록 핀 범위를 중심으로 잡되, 지역 크기의 45% 이상은 함께 보여 맥락을 남긴다 */
+      const cxm=(a[0]+a[2])/2, cym=(a[1]+a[3])/2;
+      let ww=Math.max(a[2]-a[0], bb? (bb[2]-bb[0])*0.45 : 0, 0.03);
+      let hh=Math.max(a[3]-a[1], bb? (bb[3]-bb[1])*0.45 : 0, 0.025);
+      fit=[cxm-ww/2, cym-hh/2, cxm+ww/2, cym+hh/2];
+    }
+    if(!fit) fit=[r.center[1]-.25,r.center[0]-.2,r.center[1]+.25,r.center[0]+.2];
+    m.fitBBox(fit,0.09); m._draw();
+    /* 장소 이름 라벨 */
+    const sc=Math.pow(2,m.z), ox=m.w/2-m.cx*sc, oy=m.h/2-m.cy*sc;
+    const placed=[];
+    pins.forEach((e,i)=>{
+      const X=projX(e.lng)*sc+ox, Y=projY(e.lat)*sc+oy;
+      if(X<-40||X>W+40||Y<-40||Y>H+40) return;
+      const nm=(e.name||"").slice(0,12); if(!nm) return;
+      let LY=Y+17;
+      for(let k=0;k<6;k++){
+        const clash=placed.some(q=>Math.abs(q.x-X)<nm.length*7 && Math.abs(q.y-LY)<15);
+        if(!clash) break;
+        LY = (k%2===0) ? Y-30-Math.floor(k/2)*15 : Y+17+Math.floor(k/2+1)*15;
+      }
+      placed.push({x:X,y:LY});
+      const g=el("g",{transform:`translate(${X.toFixed(1)},${LY.toFixed(1)})`});
+      const t1=el("text",{x:0,y:0,"text-anchor":"middle","font-size":12.5,"font-weight":"800",stroke:"#ffffff","stroke-width":4,"stroke-linejoin":"round",fill:"#ffffff"});
+      const t2=el("text",{x:0,y:0,"text-anchor":"middle","font-size":12.5,"font-weight":"800",fill:"#4A3D38"});
+      t1.textContent=nm; t2.textContent=nm; g.append(t1,t2); m.gMark.appendChild(g);
+    });
+    const cl=m.svg.cloneNode(true);
+    cl.setAttribute("style","width:100%;height:auto;display:block;background:#F7FBFE");
+    if(m._ro) m._ro.disconnect();
+    box.remove();
+    return cl.outerHTML;
+  }catch(err){ return ""; }
+}
+function buildReport(){
+  const r=region(); if(!r) return;
+  const t=S.trip, c=renderCost(), m=S.meta||{};
+  const wd=["일","월","화","수","목","금","토"];
+  const d1=new Date(t.depDate+"T00:00"), d2=new Date(t.retDate+"T00:00");
+  const fd=d=>`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.(${wd[d.getDay()]})`;
+  const pins=allEvts().filter(e=>e.lat!=null);
+  let total=0; pins.forEach((e,i)=>{ if(i<pins.length-1) total+=haversine(e,pins[i+1]); });
+  const b=tripBounds();
+
+  const rows=day=>{
+    const list=S.events.filter(e=> day===1 ? e.s<b.wakeAbs : e.s>=b.wakeAbs).sort((a,c2)=>a.s-c2.s);
+    if(!list.length) return `<tr><td colspan="7" style="text-align:center;color:#8E7C74">일정이 없습니다</td></tr>`;
+    return list.map(e=>{
+      const n=allEvts().indexOf(e)+1, km=KINDMAP[e.kind]||KINDS[0];
+      return `<tr>
+        <td style="white-space:nowrap"><b>${n}</b> ${fmtMin(e.s)}<br>~${fmtMin(e.e)}</td>
+        <td style="white-space:nowrap">${km.e}${esc(e.kind)}</td>
+        <td><b>${esc(e.name||"-")}</b>${e.lat!=null?' <span style="color:#3FAE86">📍</span>':''}<br><span style="color:#8E7C74;font-size:11.5px">${esc(e.addr||"")}</span></td>
+        <td>${esc(e.todo||"-")}</td><td>${esc(e.eat||"-")}</td>
+        <td style="white-space:nowrap">${e.fee?won(e.fee):"-"}</td><td>${esc(e.note||"-")}</td></tr>`;
+    }).join("");
+  };
+  const thead=`<tr><th>시간</th><th>구분</th><th>장소 · 주소</th><th>꼭 해볼 것</th><th>꼭 먹어볼 것</th><th>입장료</th><th>유의사항</th></tr>`;
+  const trRow=(lab,x,extra)=>`<tr><th>${lab}</th><td>${esc(x.mode||"-")}</td><td>${esc(x.line||"-")}</td><td>${esc(extra||"-")}</td>
+      <td style="white-space:nowrap">${x.dep||"--:--"} → ${x.arr||"--:--"}</td><td style="white-space:nowrap">${x.cost?won(x.cost):"-"}</td></tr>`;
+
+  /* 지도 스냅샷 (리포트 전용으로 새로 그림 · 배경타일 없음 → 이미지 저장 가능) */
+  const mapSVG=reportMapSVG(r,pins);
+  const qhtml=QDEF.map(q=>{
+    const a=(S.answers[q.id]||"").trim();
+    const title=q.t(r).replace(/<[^>]+>/g,"");
+    return `<div class="qa"><div class="q">${q.icon} 탐구 ${q.n}. ${esc(title)}${q.pickTags&&S.answers.q3pick?` <span style="color:#3FAE86">(선택: ${esc(S.answers.q3pick)})</span>`:""}</div>
+      <div class="a">${a?esc(a):'<span style="color:#B9A79E">— 아직 작성하지 않았습니다 —</span>'}</div></div>`;
+  }).join("");
+
+  $("#report").innerHTML=`
+    <div class="rhead">
+      <div style="font-size:12px;letter-spacing:3px;color:#8E7C74;font-weight:800">KOREA TRAVEL MARKET</div>
+      <h2>${r.emoji} ${esc(r.sido)} ${esc(r.gu)} 1박 2일 여행계획서</h2>
+      <div class="sub">${esc(r.title)}</div>
+      <div class="sub" style="margin-top:7px">${esc(m.school||"")} ${esc(m.class||"")} ${m.name?"· <b>"+esc(m.name)+"</b>":""}</div>
+    </div>
+
+    <h3 class="rs">1. 내가 고른 여행 상품</h3>
+    <table>
+      <tr><th style="width:110px">상품명</th><td colspan="3">${esc(r.title)}</td></tr>
+      <tr><th>여행 지역</th><td>${esc(r.sido)} ${esc(r.gu)}</td><th style="width:110px">이동 난이도</th><td>${stars(r.diff)} (${esc(r.diffNote)})</td></tr>
+      <tr><th>추천 여행 시기</th><td>${esc(r.seasonText)}</td><th>해시태그</th><td>${esc(r.tags.join(" "))}</td></tr>
+      <tr><th>여행 기간</th><td colspan="3"><b>${fd(d1)} ${t.depTime}</b> 출발 → <b>${fd(d2)} ${t.retTime}</b> 귀가 &nbsp;·&nbsp; 기상 ${t.wake} / 취침 ${t.sleep}</td></tr>
+    </table>
+
+    <h3 class="rs">2. 가는 길 · 오는 길</h3>
+    <table>
+      <tr><th style="width:70px"></th><th>교통수단</th><th>노선·편명</th><th>출발지/도착지</th><th>시각</th><th>비용</th></tr>
+      ${trRow("가는 길",t.go,t.go.from)}
+      ${trRow("오는 길",t.back,t.back.to)}
+      ${t.stay.name||t.stay.cost?`<tr><th>숙소</th><td colspan="3">${esc(t.stay.name||"-")}</td><td>1박</td><td>${t.stay.cost?won(t.stay.cost):"-"}</td></tr>`:""}
+    </table>
+
+    <h3 class="rs">3. 1일차 일정 — ${fd(d1)}</h3>
+    <table>${thead}${rows(1)}</table>
+    <h3 class="rs">4. 2일차 일정 — ${fd(d2)}</h3>
+    <table>${thead}${rows(2)}</table>
+
+    <h3 class="rs">5. 여행 경로 지도 — ${esc(r.gu)}</h3>
+    <div class="rmap">${mapSVG||'<div style="padding:34px;text-align:center;color:#8E7C74">지도를 불러오지 못했습니다.</div>'}</div>
+    <div class="meta">
+      <span class="chip mint">📍 표시한 장소 ${pins.length}곳</span>
+      <span class="chip sky">🧭 이동 직선거리 합계 약 ${total.toFixed(1)} km</span>
+      <span class="chip sun">💰 예상 경비 ${won(c.sum)}</span>
+    </div>
+    <div class="tiny muted" style="margin-top:6px">※ 거리는 지점 간 직선거리의 합이며 실제 도로 이동거리와는 다릅니다.</div>
+
+    <h3 class="rs">6. 예상 경비</h3>
+    <table>
+      <tr><th style="width:130px">가는 길</th><td>${won(c.go)}</td><th style="width:130px">오는 길</th><td>${won(c.back)}</td></tr>
+      <tr><th>숙소(1박)</th><td>${won(c.stay)}</td><th>입장료·체험비</th><td>${won(c.fees)}</td></tr>
+      <tr><th>합계</th><td colspan="3"><b style="font-size:14px;color:#C55A34">${won(c.sum)}</b></td></tr>
+    </table>
+
+    <h3 class="rs">7. 지리 탐구 — 왜 하필 그곳일까?</h3>
+    ${qhtml}
+
+    <div style="margin-top:26px;padding-top:13px;border-top:2px dashed #E8D5C6;display:flex;justify-content:space-between;font-size:11.5px;color:#8E7C74">
+      <span>한국 여행지 마켓 · 여행지리 1박 2일 여행계획 만들기</span>
+      <span>작성일 ${new Date().toLocaleDateString("ko-KR")}</span>
+    </div>`;
+}
+
+/* ---------- 내보내기 ---------- */
+$("#btnPdf").onclick=()=>{ buildReport(); setTimeout(()=>window.print(),120); };
+$("#btnJson").onclick=()=>{
+  const r=region();
+  const name=`여행계획_${(S.meta&&S.meta.name)||"학생"}_${r?r.gu:"지역"}.json`;
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a=$("#dl"); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000); toast("📦 계획 파일을 내려받았어요");
+};
+$("#btnPng").onclick=async ()=>{
+  const btn=$("#btnPng"); btn.disabled=true; btn.textContent="🖼️ 이미지 만드는 중…";
+  try{
+    buildReport();
+    const node=$("#report");
+    const w=Math.max(760,node.scrollWidth), h=node.scrollHeight+30;
+    const clone=node.cloneNode(true);
+    clone.querySelectorAll(".g-tile").forEach(n=>n.remove());
+    clone.querySelectorAll("image").forEach(n=>n.remove());
+    const css=$$("style").map(s=>s.textContent).join("\n");
+    const inner=new XMLSerializer().serializeToString(clone);
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'+
+      '<foreignObject x="0" y="0" width="'+w+'" height="'+h+'">'+
+      '<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;background:#ffffff;font-family:sans-serif">'+
+      '<style>/*<![CDATA[*/'+css+'/*]]>*/</style>'+inner+'</div></foreignObject></svg>';
+    const url="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+    const img=new Image();
+    await new Promise((ok,no)=>{ img.onload=ok; img.onerror=()=>no(new Error("render")); img.src=url; });
+    const sc=Math.min(2, 4000/Math.max(w,h));
+    const cv=document.createElement("canvas"); cv.width=Math.round(w*sc); cv.height=Math.round(h*sc);
+    const cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height);
+    cx.drawImage(img,0,0,cv.width,cv.height);
+    const r=region();
+    await new Promise(ok=> cv.toBlob(bl=>{
+      const a=$("#dl"); a.href=URL.createObjectURL(bl);
+      a.download=`여행계획_${(S.meta&&S.meta.name)||"학생"}_${r?r.gu:"지역"}.png`; a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),3000); ok();
+    },"image/png"));
+    toast("🖼️ 이미지를 저장했어요!");
+  }catch(err){
+    toast("이미지 저장이 어려워요. PDF로 저장해 주세요 🖨️");
+  }
+  btn.disabled=false; btn.textContent="🖼️ 이미지(PNG)로 저장";
+};
+$("#toStep5").onclick=()=>goStep(5);
+
+/* ---------- 저장 메뉴 ---------- */
+$("#btnSaveNow").onclick=()=>{ save(true); toast("💾 임시저장했어요"); };
+$("#btnMore").onclick=()=>{
+  const when=S.savedAt? new Date(S.savedAt).toLocaleString("ko-KR"):"아직 없음";
+  openModal(`<div style="padding:24px 26px">
+    <div style="font-size:18px;font-weight:900;margin-bottom:4px">⚙️ 저장 · 불러오기</div>
+    <div class="tiny muted" style="margin-bottom:16px">마지막 임시저장: ${when}</div>
+    <div style="display:flex;flex-direction:column;gap:9px">
+      <button class="btn ghost" id="mExport">📦 계획 파일(JSON) 내보내기</button>
+      <label class="btn ghost" style="cursor:pointer">📂 계획 파일 불러오기<input type="file" id="mImport" accept=".json,application/json" style="display:none;width:0;padding:0;border:none"></label>
+      <button class="btn ghost" id="mReset" style="color:#D9534F">🗑 처음부터 다시 시작하기</button>
+    </div>
+    <div class="hint" style="margin-top:12px">💡 작업 내용은 이 브라우저에 자동 저장돼요. 다른 컴퓨터에서 이어서 하려면 <b>계획 파일</b>로 내보낸 뒤 불러오세요.</div>
+  </div>`);
+  $("#mExport").onclick=()=>{ closeModal(); $("#btnJson").click(); };
+  $("#mReset").onclick=()=>{ if(confirm("정말 처음부터 다시 시작할까요? 저장된 내용이 모두 지워집니다.")){ localStorage.removeItem(KEY); location.reload(); } };
+  $("#mImport").onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{ try{ const o=JSON.parse(rd.result); if(!o||o.v!==1) throw 0;
+        localStorage.setItem(KEY,JSON.stringify(o)); toast("📂 불러왔어요!"); setTimeout(()=>location.reload(),400);
+      }catch(err){ toast("올바른 계획 파일이 아니에요 😅"); } };
+    rd.readAsText(f);
+  };
+};
+
+/* =======================================================================
+   시작
+   ======================================================================= */
+function boot(){
+  initFilters(); metaBox(); bindStep2();
+  const had=load();
+  renderSteps(); renderGrid();
+  if(had){
+    $("#saveDot").innerHTML="<b>✓ 이어서 작업 중</b>";
+    if(S.step>1 && stepOK(S.step)) goStep(S.step); else { S.step=1; goStep(1); }
+    if(S.picked) toast("💾 저장해둔 계획을 불러왔어요");
+  }
+  initMap1();
+  window.addEventListener("beforeunload",()=>save(true));
+}
+boot();
+</script>
+</body>
+</html>
